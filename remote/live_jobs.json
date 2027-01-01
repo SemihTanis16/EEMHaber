@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T12:49:20Z",
+  "updatedAt": "2027-01-01T21:30:51Z",
   "configVersion": 2,
   "activeJobSourcesCount": 4,
   "jobs": [
@@ -20,7 +20,7 @@
       "contactInfo": "Güncel açık pozisyonlar için Kariyer.net Bursa EEM aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798807760550
+      "postedAt": 1798839051334
     },
     {
       "id": "remote_bursa_02",
@@ -39,7 +39,7 @@
       "contactInfo": "LinkedIn Bursa Gömülü Sistemler aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798804160550
+      "postedAt": 1798835451334
     },
     {
       "id": "remote_bursa_03",
@@ -58,7 +58,7 @@
       "contactInfo": "LinkedIn Bursa Güç Elektroniği aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798800560550
+      "postedAt": 1798831851334
     },
     {
       "id": "remote_balikesir_01",
@@ -77,7 +77,7 @@
       "contactInfo": "Kariyer.net Balıkesir EEM aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798796960550
+      "postedAt": 1798828251334
     },
     {
       "id": "remote_balikesir_02",
@@ -96,7 +96,7 @@
       "contactInfo": "LinkedIn Bandırma elektrik mühendisi aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798793360550
+      "postedAt": 1798824651334
     },
     {
       "id": "remote_balikesir_03",
@@ -115,7 +115,7 @@
       "contactInfo": "Indeed Balıkesir EE aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798789760550
+      "postedAt": 1798821051334
     },
     {
       "id": "jrss_d88e2c57ff5963",
@@ -230,6 +230,25 @@
       "sourceType": "LIVE_RSS",
       "sourceName": "Balıkesir OSB & Bandırma",
       "postedAt": 1798642521000
+    },
+    {
+      "id": "jrss_9f02da70a9e76d",
+      "title": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Ankara'da 38 uzman yardımcısı alımı yapacak - Haber Ankara",
+      "company": "Haber Ankara",
+      "city": "Balıkesir",
+      "district": "Altıeylül",
+      "osbZone": "Balıkesir Merkez",
+      "category": "POWER_ENERGY",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "",
+      "description": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Ankara'da 38 uzman yardımcısı alımı yapacak Haber Ankara",
+      "requirements": "",
+      "applyUrl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTWltWmNhYk1tdzdVaHBHNGxZbU40SkhrTFRBTlpvbUxNcHFNU3Q1ZHI2NERxQWlHVkg2Z3FwZ3R6Yl8xMjhRdUJ5ZVc3WW9fVGFSWHFqU0MtZVdLOTFCS01FODM4UjFkSWw3STl0eWdLbVdXM3lhdUZnZTNpN3ZKaTJnZFZLQ0xsc3Fma1F4TnAwWU5JMDlCZE9wV0Zoa0ZidDUxZFYtUm5OQW1FbWhKbzFjOC1DcUg0N1pxYllobmJTVVFDRExtTWRn?oc=5",
+      "contactInfo": "Kaynak: Balıkesir EEM Akışı — Başvuru ve detaylar için ilana gidin.",
+      "sourceType": "LIVE_RSS",
+      "sourceName": "Balıkesir EEM Akışı",
+      "postedAt": 1798440540000
     },
     {
       "id": "jrss_4a119f7d859d6d",
@@ -403,6 +422,25 @@
       "postedAt": 1796976000000
     },
     {
+      "id": "jrss_f5009cceb9b89a",
+      "title": "Bursa'da metal, mobilya ve otomotiv sektörlerini ilgilendiren konkordato kararları! 8 şirket listede... - Bursa Hakimiyet",
+      "company": "Bursa Hakimiyet",
+      "city": "Bursa",
+      "district": "Nilüfer",
+      "osbZone": "Bursa Merkez",
+      "category": "AUTOMOTIVE_EV",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "",
+      "description": "Bursa'da metal, mobilya ve otomotiv sektörlerini ilgilendiren konkordato kararları! 8 şirket listede... Bursa Hakimiyet",
+      "requirements": "",
+      "applyUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZTdadkNHcEw0TGpCTERUYWVWV0ZsM0xlakNuNDFBSnZCTGlRbUhPdl9pUXA2T3huQmlmRWtlTndkZVlwdFRGRTVGUHJrYjJmRl9lRGtabzFGc3RwTVdqUHNMVnk0WTVWSUxHVHREcExveDlGVUZKQnVCSWdzNnFvVE5OWHhROTFpdnJ6UnhEVVJjcnlmaktsa1ZvYmVqVl94dnJGa2tORTNoWmdGcWF0TXpMNlIwNzE0YkRBMk9BRWd6bjZtWk9YZEEwNzJmQUZsSlFaR3BrdGpSRXg2Y2tV?oc=5",
+      "contactInfo": "Kaynak: Bursa EEM Akışı — Başvuru ve detaylar için ilana gidin.",
+      "sourceType": "LIVE_RSS",
+      "sourceName": "Bursa EEM Akışı",
+      "postedAt": 1796976000000
+    },
+    {
       "id": "jrss_a79b7a22bf035b",
       "title": "Mudanya Üniversitesi 25 akademik personel alacak! İşte bölüm bölüm kadro listesi - Bursada Bugün",
       "company": "Bursada Bugün",
@@ -422,23 +460,23 @@
       "postedAt": 1796976000000
     },
     {
-      "id": "jrss_f5009cceb9b89a",
-      "title": "Bursa'da metal, mobilya ve otomotiv sektörlerini ilgilendiren konkordato kararları! 8 şirket listede... - Bursa Hakimiyet",
-      "company": "Bursa Hakimiyet",
+      "id": "jrss_28391abacf1c8e",
+      "title": "Üniversiteler personel alacak: 60 KPSS puanıyla sınavsız alım yapılacak - Ekonomim",
+      "company": "Ekonomim",
       "city": "Bursa",
       "district": "Nilüfer",
       "osbZone": "Bursa Merkez",
-      "category": "AUTOMOTIVE_EV",
+      "category": "POWER_ENERGY",
       "experienceLevel": "Deneyimli (2-5 Yıl)",
       "workMode": "Tam Zamanlı",
       "salaryRange": "",
-      "description": "Bursa'da metal, mobilya ve otomotiv sektörlerini ilgilendiren konkordato kararları! 8 şirket listede... Bursa Hakimiyet",
+      "description": "Üniversiteler personel alacak: 60 KPSS puanıyla sınavsız alım yapılacak Ekonomim",
       "requirements": "",
-      "applyUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZTdadkNHcEw0TGpCTERUYWVWV0ZsM0xlakNuNDFBSnZCTGlRbUhPdl9pUXA2T3huQmlmRWtlTndkZVlwdFRGRTVGUHJrYjJmRl9lRGtabzFGc3RwTVdqUHNMVnk0WTVWSUxHVHREcExveDlGVUZKQnVCSWdzNnFvVE5OWHhROTFpdnJ6UnhEVVJjcnlmaktsa1ZvYmVqVl94dnJGa2tORTNoWmdGcWF0TXpMNlIwNzE0YkRBMk9BRWd6bjZtWk9YZEEwNzJmQUZsSlFaR3BrdGpSRXg2Y2tV?oc=5",
+      "applyUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQVBRMmJVdjRmQ1I4bzVkYUhCVWVxOUIzaFBaUTB0a2pTandKV0llby1FTjRaVGtqMWtmNTFVZjgwSjNuRDhEWmtZZWc5eF9zMzdnOWo5OUVpTzlwUEl5aC1nXzBiVnJobC1NQ3R1WS01VWpUSDZ2akdBUlVvMmJQUUZxOVc2dkQ0ZldmUFd5Vnk1ZEI4THZlaU5DczY0czV5eXBObURfb2ZIVVlnVXIzczBwQ01Mekk?oc=5",
       "contactInfo": "Kaynak: Bursa EEM Akışı — Başvuru ve detaylar için ilana gidin.",
       "sourceType": "LIVE_RSS",
       "sourceName": "Bursa EEM Akışı",
-      "postedAt": 1796976000000
+      "postedAt": 1796716800000
     },
     {
       "id": "jrss_84070c91091420",
@@ -498,25 +536,6 @@
       "postedAt": 1796711977000
     },
     {
-      "id": "jrss_7cd48d508d432f",
-      "title": "İçişleri Bakanlığı 1170 personel alımı illere göre kontenjan dağılımı - Kamu Son Dakika Haberleri",
-      "company": "Kamu Son Dakika Haberleri",
-      "city": "Balıkesir",
-      "district": "Altıeylül",
-      "osbZone": "Balıkesir Merkez",
-      "category": "POWER_ENERGY",
-      "experienceLevel": "Deneyimli (2-5 Yıl)",
-      "workMode": "Tam Zamanlı",
-      "salaryRange": "",
-      "description": "İçişleri Bakanlığı 1170 personel alımı illere göre kontenjan dağılımı Kamu Son Dakika Haberleri",
-      "requirements": "",
-      "applyUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcDQ0RUk3N0JXWHY1RHdfVDJMMjFhZk1ZelQxc0pENFN2b0R2T21sN3FqdUhFNjFKME41aFM4aFNTRDZXNXBOaFZjemZOdVFJMXpRYlB1cFF5Rm1YdFFTN1IyODdvbFAyU3dzbGRoWk82RkxYRWVNR2NmLUY5Qmx2azVRNVEyS3gzeHZFRU1PYzB0UHFyQk91Smo0N0h3UGRPcHo1RGNHV1NPam5qNVZOSUlUWWhJdw?oc=5",
-      "contactInfo": "Kaynak: Balıkesir EEM Akışı — Başvuru ve detaylar için ilana gidin.",
-      "sourceType": "LIVE_RSS",
-      "sourceName": "Balıkesir EEM Akışı",
-      "postedAt": 1796544000000
-    },
-    {
       "id": "jrss_d817d4f25bec2d",
       "title": "50 KPSS puanıyla kamuda iş fırsatı: Başvurular başladı - Yozgat Haber - Yozgat Son Dakika Haberleri - İleri Gazetesi",
       "company": "İleri Gazetesi",
@@ -530,25 +549,6 @@
       "description": "50 KPSS puanıyla kamuda iş fırsatı: Başvurular başladı - Yozgat Haber - Yozgat Son Dakika Haberleri İleri Gazetesi",
       "requirements": "",
       "applyUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPOGUyaDVBbllQaDQ1MWFIV0xZOWw5QmRGZUNEOUEtcEN5dDA4UTJvaTZtTHotLUNDREVHX0xpVWRMTDd2TGhPUGRJVVl4MWYxZ08zY2dzbGgxcEUwYVVPcU51VGpnNXNzLVNMM2dfQmJoNlJSLVZ2aXRSejV3NFZCa3FwcHFYd00yVk9UNEUydw?oc=5",
-      "contactInfo": "Kaynak: Bursa EEM Akışı — Başvuru ve detaylar için ilana gidin.",
-      "sourceType": "LIVE_RSS",
-      "sourceName": "Bursa EEM Akışı",
-      "postedAt": 1796544000000
-    },
-    {
-      "id": "jrss_c4cef2b4cd951c",
-      "title": "Kastamonu DKMP, şoför alımı yapacak! - Açıksöz Gazetesi",
-      "company": "Açıksöz Gazetesi",
-      "city": "Bursa",
-      "district": "Nilüfer",
-      "osbZone": "Bursa Merkez",
-      "category": "POWER_ENERGY",
-      "experienceLevel": "Deneyimli (2-5 Yıl)",
-      "workMode": "Tam Zamanlı",
-      "salaryRange": "",
-      "description": "Kastamonu DKMP, şoför alımı yapacak! Açıksöz Gazetesi",
-      "requirements": "",
-      "applyUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMVJyNkw4N2hNUFlfbU5KSXRMaHM0c1c1SlRaZ2kwZ0pZTm1xZmotcTlqcW5SQXY4ZFN6Tl9RbkVER24zYm5hTHVTNndHSGwzVS1IT3lwSDREald1b3dudnhyUjB5aTFMQTVidmJRZWFJeUU1X2pNZGxvTVcxRHg2T3VB0gGHAUFVX3lxTE83SlhrYzFUSTg3MUcwZ1k5VGl5UlBjTEZ4Znk5NFdma1hCUEpuYjlNRE9KLWxwU1ctLVk3MjNVenJRUjJ3SEhnbUlLSWVCazFVa2xtZGxiUUdfTHRnakhSWURvVXB6MXhIb25FZTdWWHNjOFJCVWhFUHQ5VEFIa1paRFRXYXcxZw?oc=5",
       "contactInfo": "Kaynak: Bursa EEM Akışı — Başvuru ve detaylar için ilana gidin.",
       "sourceType": "LIVE_RSS",
       "sourceName": "Bursa EEM Akışı",
@@ -615,9 +615,9 @@
       "id": "jrss_1c9bf29109e523",
       "title": "İhale Dergisi | İhale Haberleri | İhale Sonuçları | İhale Bülteni - Yatırımlar Dergisi",
       "company": "Yatırımlar Dergisi",
-      "city": "Balıkesir",
-      "district": "Altıeylül",
-      "osbZone": "Balıkesir Merkez",
+      "city": "Bursa",
+      "district": "Nilüfer",
+      "osbZone": "Bursa Merkez",
       "category": "AI_ROBOTICS",
       "experienceLevel": "Deneyimli (2-5 Yıl)",
       "workMode": "Tam Zamanlı",
@@ -625,9 +625,9 @@
       "description": "İhale Dergisi | İhale Haberleri | İhale Sonuçları | İhale Bülteni Yatırımlar Dergisi",
       "requirements": "",
       "applyUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQN210VU5FVDBYbGFPNHd0YURBLVlGTXpHMEpyQ2w1RXljYVNRVFkycnF6Q3hwcU90bENtN0NQTjR1SnZGai1QUzlJbnFIRUlsanFkQTcwVDBpODJUTFpmSjlfeXFNZHV0YkRVQnNZZGl1SUJTRTRodF9QUlYwU3N1N3JMZjgza3NYZ0VQUzFKbnl2Vlc0WEE?oc=5",
-      "contactInfo": "Kaynak: Balıkesir OSB & Bandırma — Başvuru ve detaylar için ilana gidin.",
+      "contactInfo": "Kaynak: Bursa OSB İstihdam — Başvuru ve detaylar için ilana gidin.",
       "sourceType": "LIVE_RSS",
-      "sourceName": "Balıkesir OSB & Bandırma",
+      "sourceName": "Bursa OSB İstihdam",
       "postedAt": 1794988800000
     },
     {
