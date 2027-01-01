@@ -29,8 +29,15 @@
 1. [Releases](https://github.com/SemihTanis16/EEMHaber/releases/latest) sayfasından en güncel `EEMHaber-v*.apk` dosyasını indirin.
 2. Android cihazınızda **Bilinmeyen kaynaklardan yükleme** iznini onaylayarak kurun (`Android 8.0+`, `minSdk 26`).
 
+## Tek Dosyalık HTML İnternet Sitesi (`web/index.html`)
+Kurulum veya sunucu gerektirmeden doğrudan tarayıcıda (PC ve telefon) açılabilen bağımsız HTML sürümüdür:
+- `web/index.html` — 19 haber kaynağı, 16 yarı iletken firması filtresi, otomatik EN → TR çeviri, Bursa & Balıkesir iş ilanları, özel ilan ekleme/düzenleme, kaydedilenler ve açık/koyu tema içerir.
+- `scripts/fetch_feeds.py` — Canlı RSS haber ve iş ilanı akışlarını toplayıp İngilizce haberleri Türkçeye çevirerek `remote/live_news.json` ve `remote/live_jobs.json` dosyalarını üretir (yalnızca Python 3 standart kütüphanesi).
+- `.github/workflows/update-web-feeds.yml` — Canlı JSON akışlarını 3 saatte bir otomatik yeniler; HTML sayfasındaki **Canlı Yenile** düğmesi güncel veriyi doğrudan çeker.
+
 ## Yerel Derleme
 ```bash
 ./gradlew :app:testDebugUnitTest
 ./gradlew :app:assembleRelease
 ```
+
