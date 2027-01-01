@@ -33,17 +33,18 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest --stacktrace
 
-      - name: Decode release keystore (optional)
+      - name: Decode release keystore
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            mkdir -p keystore
-            echo "$KEYSTORE_BASE64" | base64 -d > keystore/eemhaber-release.jks
-          else
-            echo "KEYSTORE_BASE64 tanımlı değil; debug imzalama kullanılacak."
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is missing for release tag build."
+            exit 1
           fi
+          mkdir -p keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > keystore/eemhaber-release.jks
+          echo "Release keystore decoded successfully."
 
       - name: Build Release APK
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
@@ -56,6 +57,16 @@ jobs:
           ./gradlew :app:assembleRelease --stacktrace
           VERSION="${GITHUB_REF_NAME:-dev}"
           cp app/build/outputs/apk/release/app-release.apk "EEMHaber-${VERSION}.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "EEMHaber-${VERSION}.apk"
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+              "$APKSIGNER" verify --print-certs "EEMHaber-${VERSION}.apk" | grep -q "CN=EEMHaber" || {
+                echo "::error::Release APK is not signed with the persistent CN=EEMHaber certificate!"
+                exit 1
+              }
+            fi
+          fi
 
       - name: Upload APK artifact
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
