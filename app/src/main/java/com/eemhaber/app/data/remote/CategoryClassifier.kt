@@ -152,29 +152,62 @@ object CategoryClassifier {
         }
     }
 
-    fun detectBursaDistrict(text: String): Pair<String, String?> {
+    fun detectCityAndDistrict(text: String, defaultCity: String = "Bursa"): Triple<String, String, String?> {
         val lower = toTrLower(text)
         return when {
-            lower.contains("nosab") -> "Nilüfer" to "NOSAB"
+            // Balıkesir zones & districts
+            lower.contains("balıkesir osb") || lower.contains("balikesir osb") || lower.contains("balosb") ->
+                Triple("Balıkesir", "Altıeylül", "Balıkesir OSB")
+            lower.contains("bandırma osb") || lower.contains("bandirma osb") ->
+                Triple("Balıkesir", "Bandırma", "Bandırma OSB")
+            lower.contains("gönen osb") || lower.contains("gonen osb") ->
+                Triple("Balıkesir", "Gönen", "Gönen OSB")
+            lower.contains("baün") || lower.contains("baun") ||
+                (lower.contains("balıkesir") && lower.contains("teknokent")) ->
+                Triple("Balıkesir", "Altıeylül", "BAÜN Teknokent")
+            lower.contains("altıeylül") || lower.contains("altieylul") ->
+                Triple("Balıkesir", "Altıeylül", null)
+            lower.contains("karesi") -> Triple("Balıkesir", "Karesi", null)
+            lower.contains("bandırma") || lower.contains("bandirma") ->
+                Triple("Balıkesir", "Bandırma", "Bandırma OSB")
+            lower.contains("edremit") -> Triple("Balıkesir", "Edremit", "Edremit Körfez")
+            lower.contains("gönen") || lower.contains("gonen") -> Triple("Balıkesir", "Gönen", "Gönen OSB")
+            lower.contains("susurluk") -> Triple("Balıkesir", "Susurluk", null)
+            lower.contains("burhaniye") -> Triple("Balıkesir", "Burhaniye", null)
+            lower.contains("ayvalık") || lower.contains("ayvalik") -> Triple("Balıkesir", "Ayvalık", null)
+
+            // Bursa zones & districts
+            lower.contains("nosab") -> Triple("Bursa", "Nilüfer", "NOSAB")
             lower.contains("hasanağa") || lower.contains("hasanaga") || lower.contains("hosab") ->
-                "Nilüfer" to "Hasanağa OSB"
-            lower.contains("ulutek") -> "Nilüfer" to "Ulutek Teknopark"
+                Triple("Bursa", "Nilüfer", "Hasanağa OSB")
+            lower.contains("ulutek") -> Triple("Bursa", "Nilüfer", "Ulutek Teknopark")
             lower.contains("dosab") || lower.contains("demirtaş") || lower.contains("demirtas") ->
-                "Osmangazi" to "DOSAB"
+                Triple("Bursa", "Osmangazi", "DOSAB")
             lower.contains("bosb") || lower.contains("bursa organize") ->
-                "Osmangazi" to "BOSB"
-            lower.contains("tosab") -> "Nilüfer" to "TOSAB"
-            lower.contains("nilüfer") || lower.contains("nilufer") -> "Nilüfer" to null
-            lower.contains("osmangazi") -> "Osmangazi" to null
-            lower.contains("yıldırım") || lower.contains("yildirim") -> "Yıldırım" to null
-            lower.contains("inegöl") || lower.contains("inegol") -> "İnegöl" to "İnegöl OSB"
-            lower.contains("gemlik") -> "Gemlik" to "Gemlik Serbest Bölge"
+                Triple("Bursa", "Osmangazi", "BOSB")
+            lower.contains("tosab") -> Triple("Bursa", "Nilüfer", "TOSAB")
+            lower.contains("nilüfer") || lower.contains("nilufer") -> Triple("Bursa", "Nilüfer", null)
+            lower.contains("osmangazi") -> Triple("Bursa", "Osmangazi", null)
+            lower.contains("yıldırım") || lower.contains("yildirim") -> Triple("Bursa", "Yıldırım", null)
+            lower.contains("inegöl") || lower.contains("inegol") -> Triple("Bursa", "İnegöl", "İnegöl OSB")
+            lower.contains("gemlik") -> Triple("Bursa", "Gemlik", "Gemlik Serbest Bölge")
             lower.contains("mustafakemalpaşa") || lower.contains("mustafakemalpasa") ->
-                "Mustafakemalpaşa" to null
-            lower.contains("mudanya") -> "Nilüfer" to "Bursa Merkez"
-            lower.contains("karacabey") -> "BOSB" to null
-            else -> "Nilüfer" to "Bursa Merkez"
+                Triple("Bursa", "Mustafakemalpaşa", null)
+            lower.contains("mudanya") -> Triple("Bursa", "Nilüfer", "Bursa Merkez")
+            lower.contains("karacabey") -> Triple("Bursa", "BOSB", null)
+
+            // City-level fallback mentions
+            lower.contains("balıkesir") || lower.contains("balikesir") ->
+                Triple("Balıkesir", "Altıeylül", "Balıkesir Merkez")
+            defaultCity.equals("Balıkesir", ignoreCase = true) ->
+                Triple("Balıkesir", "Altıeylül", "Balıkesir Merkez")
+            else -> Triple("Bursa", "Nilüfer", "Bursa Merkez")
         }
+    }
+
+    fun detectBursaDistrict(text: String): Pair<String, String?> {
+        val (_, district, osbZone) = detectCityAndDistrict(text, defaultCity = "Bursa")
+        return district to osbZone
     }
 
     fun detectExperienceLevel(text: String): String {

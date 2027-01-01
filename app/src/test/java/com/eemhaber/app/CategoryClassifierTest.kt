@@ -72,4 +72,16 @@ class CategoryClassifierTest {
         assertEquals("İnegöl" to "İnegöl OSB", CategoryClassifier.detectBursaDistrict("İNEGÖL otomasyon"))
         assertEquals("Gemlik" to "Gemlik Serbest Bölge", CategoryClassifier.detectBursaDistrict("Gemlik batarya"))
     }
+
+    @Test
+    fun detectsBalikesirDistrictsAndOsbZones() {
+        assertEquals(Triple("Balıkesir", "Altıeylül", "Balıkesir OSB"), CategoryClassifier.detectCityAndDistrict("Balıkesir OSB trafo test"))
+        assertEquals(Triple("Balıkesir", "Altıeylül", "Balıkesir OSB"), CategoryClassifier.detectCityAndDistrict("BALOSB elektrik bakım"))
+        assertEquals(Triple("Balıkesir", "Bandırma", "Bandırma OSB"), CategoryClassifier.detectCityAndDistrict("Bandırma RES SCADA"))
+        assertEquals(Triple("Balıkesir", "Altıeylül", "BAÜN Teknokent"), CategoryClassifier.detectCityAndDistrict("BAÜN Teknokent gömülü IoT"))
+        assertEquals(Triple("Balıkesir", "Karesi", null), CategoryClassifier.detectCityAndDistrict("Karesi fabrika PLC"))
+        assertEquals(Triple("Balıkesir", "Edremit", "Edremit Körfez"), CategoryClassifier.detectCityAndDistrict("Edremit GES projesi"))
+        assertEquals(Triple("Balıkesir", "Gönen", "Gönen OSB"), CategoryClassifier.detectCityAndDistrict("Gönen otomasyon staj"))
+        assertEquals(Triple("Balıkesir", "Susurluk", null), CategoryClassifier.detectCityAndDistrict("Susurluk elektrik mühendisi"))
+    }
 }

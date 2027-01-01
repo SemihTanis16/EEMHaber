@@ -2,19 +2,29 @@ package com.eemhaber.app.data.repository
 
 import com.eemhaber.app.data.local.EemDatabase
 import com.eemhaber.app.data.local.PreferencesManager
+import com.eemhaber.app.data.model.JobCities
 import com.eemhaber.app.data.model.JobListing
+import com.eemhaber.app.data.model.JobSourceType
 import com.eemhaber.app.data.model.NewsArticle
 import com.eemhaber.app.data.model.RssSource
 import com.eemhaber.app.data.model.RssSources
 import com.eemhaber.app.data.model.ThemeMode
 import com.eemhaber.app.data.remote.AppUpdateChecker
 import com.eemhaber.app.data.remote.FeedFetchResult
+import com.eemhaber.app.data.remote.NewsTranslator
 import com.eemhaber.app.data.remote.ReleaseInfo
 import com.eemhaber.app.data.remote.RemoteConfigFetcher
 import com.eemhaber.app.data.remote.RssFetcher
+import com.eemhaber.app.data.remote.TranslationModelState
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import java.io.File
 import java.util.UUID
 
@@ -23,14 +33,17 @@ class EemRepository(
     val preferences: PreferencesManager,
     private val rssFetcher: RssFetcher = RssFetcher(),
     private val remoteConfigFetcher: RemoteConfigFetcher = RemoteConfigFetcher(),
-    private val appUpdateChecker: AppUpdateChecker = AppUpdateChecker()
+    private val appUpdateChecker: AppUpdateChecker = AppUpdateChecker(),
+    private val translator: NewsTranslator = NewsTranslator()
 ) {
     private val newsDao = database.newsDao()
     private val jobDao = database.jobDao()
+    private val translationSemaphore = Semaphore(3)
 
     fun observeNews(): Flow<List<NewsArticle>> = newsDao.observeAll()
     fun observeBookmarkedNews(): Flow<List<NewsArticle>> = newsDao.observeBookmarked()
     fun observeArticle(id: String): Flow<NewsArticle?> = newsDao.observeById(id)
+    fun observeTranslatedEnglishCount(): Flow<Int> = newsDao.observeTranslatedCount()
 
     fun observeJobs(): Flow<List<JobListing>> = jobDao.observeAll()
     fun observeBookmarkedJobs(): Flow<List<JobListing>> = jobDao.observeBookmarked()
@@ -42,8 +55,10 @@ class EemRepository(
     val lastJobsSyncAt: Flow<Long> = preferences.lastJobsSyncAt
     val readerFontScale: Flow<Float> = preferences.readerFontScale
     val syncIntervalHours: Flow<Int> = preferences.syncIntervalHours
+    val autoTranslateEn: Flow<Boolean> = preferences.autoTranslateEn
     val lastRemoteConfigSyncAt: Flow<Long> = preferences.lastRemoteConfigSyncAt
     val cachedAvailableUpdate: Flow<ReleaseInfo?> = preferences.cachedAvailableUpdate
+    val translationModelState: StateFlow<TranslationModelState> = translator.modelState
 
     val activeNewsSources: Flow<List<RssSource>> = preferences.cachedRemoteFeedsJson.map { cachedJson ->
         resolveNewsSources(cachedJson)
@@ -70,8 +85,11 @@ class EemRepository(
         if (newsDao.count() == 0) {
             newsDao.upsertAll(SeedData.initialNews(now))
         }
-        if (jobDao.count() == 0) {
+        if (jobDao.countByCity(JobCities.BURSA) == 0) {
             jobDao.upsertAll(SeedData.initialBursaJobs(now))
+        }
+        if (jobDao.countByCity(JobCities.BALIKESIR) == 0) {
+            jobDao.upsertAll(SeedData.initialBalikesirJobs(now))
         }
     }
 
@@ -115,14 +133,67 @@ class EemRepository(
         val result = rssFetcher.fetchNewsFeeds(enabledSources)
         if (result.items.isNotEmpty()) {
             val bookmarkedIds = newsDao.getBookmarkedIds().toSet()
+            val existingTranslations = newsDao.getExistingTranslations().associateBy { it.id }
             val merged = result.items.map { article ->
-                if (article.id in bookmarkedIds) article.copy(isBookmarked = true) else article
+                val tr = existingTranslations[article.id]
+                article.copy(
+                    isBookmarked = article.id in bookmarkedIds,
+                    translatedTitle = tr?.translatedTitle ?: article.translatedTitle,
+                    translatedSummary = tr?.translatedSummary ?: article.translatedSummary,
+                    translatedContent = tr?.translatedContent ?: article.translatedContent
+                )
             }
             newsDao.deleteSeedArticles()
             newsDao.upsertAll(merged)
             preferences.setLastNewsSyncAt(System.currentTimeMillis())
         }
         return result
+    }
+
+    suspend fun prepareTranslationModel(): Boolean = translator.ensureModelReady()
+
+    suspend fun translatePendingEnglishNews(limit: Int = 40): Int {
+        val pending = newsDao.getUntranslatedEnglish(limit)
+        if (pending.isEmpty()) return 0
+        var translatedCount = 0
+        coroutineScope {
+            val results = pending.map { article ->
+                async {
+                    translationSemaphore.withPermit {
+                        val pair = translator.translateArticlePreview(article.title, article.summary)
+                        if (pair != null) {
+                            newsDao.updatePreviewTranslation(article.id, pair.first, pair.second)
+                            1
+                        } else {
+                            0
+                        }
+                    }
+                }
+            }.awaitAll()
+            translatedCount = results.sum()
+        }
+        return translatedCount
+    }
+
+    suspend fun translateArticleContentIfNeeded(article: NewsArticle): Boolean {
+        if (article.language != "EN") return false
+        var updated = false
+        if (article.translatedTitle.isNullOrBlank()) {
+            val preview = translator.translateArticlePreview(article.title, article.summary)
+            if (preview != null) {
+                newsDao.updatePreviewTranslation(article.id, preview.first, preview.second)
+                updated = true
+            }
+        }
+        if (article.translatedContent.isNullOrBlank()) {
+            val bodySource = article.content.ifBlank { article.summary }
+            val trContent = translator.translateFullContent(bodySource)
+            if (!trContent.isNullOrBlank()) {
+                newsDao.updateContentTranslation(article.id, trContent)
+                updated = true
+            }
+        }
+        return updated
     }
 
     suspend fun refreshBursaJobs(): FeedFetchResult<JobListing> {
@@ -175,6 +246,7 @@ class EemRepository(
         existingId: String?,
         title: String,
         company: String,
+        city: String = JobCities.BURSA,
         district: String,
         osbZone: String?,
         category: String,
@@ -192,6 +264,7 @@ class EemRepository(
             id = id,
             title = title.trim(),
             company = company.trim(),
+            city = city.trim().ifBlank { JobCities.BURSA },
             district = district.trim(),
             osbZone = osbZone?.trim()?.takeIf { it.isNotBlank() },
             category = category,
@@ -202,7 +275,7 @@ class EemRepository(
             requirements = requirements.trim(),
             applyUrl = normalizeUrl(applyUrl),
             contactInfo = contactInfo?.trim()?.takeIf { it.isNotBlank() },
-            sourceType = com.eemhaber.app.data.model.JobSourceType.USER,
+            sourceType = JobSourceType.USER,
             sourceName = "Sizin İlanınız",
             postedAt = existing?.postedAt ?: System.currentTimeMillis(),
             isBookmarked = existing?.isBookmarked ?: false
@@ -228,6 +301,7 @@ class EemRepository(
         preferences.setSourceEnabled(sourceId, enabled)
     suspend fun setReaderFontScale(scale: Float) = preferences.setReaderFontScale(scale)
     suspend fun setSyncIntervalHours(hours: Int) = preferences.setSyncIntervalHours(hours)
+    suspend fun setAutoTranslateEn(enabled: Boolean) = preferences.setAutoTranslateEn(enabled)
 
     private fun normalizeUrl(raw: String?): String? {
         val trimmed = raw?.trim().orEmpty()

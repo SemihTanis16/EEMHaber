@@ -1,7 +1,7 @@
 {
-  "configVersion": 1,
-  "updatedAt": "2026-12-30",
-  "description": "EEMHaber OTA RSS kaynak kataloğu. Bu dosyayı GitHub üzerinde güncelleyerek APK yeniden yüklemeden tüm cihazlara yeni haber veya Bursa iş ilanı kaynakları ekleyebilirsiniz.",
+  "configVersion": 2,
+  "updatedAt": "2027-01-01",
+  "description": "EEMHaber OTA RSS kaynak kataloğu. Bu dosyayı GitHub üzerinde güncelleyerek APK yeniden yüklemeden tüm cihazlara yeni haber veya Bursa/Balıkesir iş ilanı kaynakları ekleyebilirsiniz.",
   "newsSources": [
     {
       "id": "elektrikport",
@@ -207,7 +207,8 @@
       "description": "Bursa elektrik-elektronik mühendisi ilan ve alım duyuruları",
       "defaultCategory": "POWER_ENERGY",
       "requiresKeywordFilter": false,
-      "group": "BURSA_JOBS"
+      "group": "BURSA_JOBS",
+      "defaultCity": "Bursa"
     },
     {
       "id": "bursa_jobs_osb",
@@ -217,7 +218,30 @@
       "description": "Bursa OSB ve sanayi bölgesi mühendis alım haberleri",
       "defaultCategory": "AUTOMATION_PLC",
       "requiresKeywordFilter": false,
-      "group": "BURSA_JOBS"
+      "group": "BURSA_JOBS",
+      "defaultCity": "Bursa"
+    },
+    {
+      "id": "balikesir_jobs_eem",
+      "name": "Balıkesir EEM Akışı",
+      "url": "https://news.google.com/rss/search?q=Bal%C4%B1kesir+elektrik+elektronik+m%C3%BChendisi+i%C5%9F+ilan%C4%B1&hl=tr&gl=TR&ceid=TR:tr",
+      "language": "TR",
+      "description": "Balıkesir elektrik-elektronik mühendisi ilan ve alım duyuruları",
+      "defaultCategory": "POWER_ENERGY",
+      "requiresKeywordFilter": false,
+      "group": "BURSA_JOBS",
+      "defaultCity": "Balıkesir"
+    },
+    {
+      "id": "balikesir_jobs_osb",
+      "name": "Balıkesir OSB & Bandırma",
+      "url": "https://news.google.com/rss/search?q=Bal%C4%B1kesir+OSB+OR+Band%C4%B1rma+m%C3%BChendis+istihdam+OR+i%C5%9F+ilan%C4%B1&hl=tr&gl=TR&ceid=TR:tr",
+      "language": "TR",
+      "description": "Balıkesir OSB, Bandırma ve çevresi mühendis alım haberleri",
+      "defaultCategory": "AUTOMATION_PLC",
+      "requiresKeywordFilter": false,
+      "group": "BURSA_JOBS",
+      "defaultCity": "Balıkesir"
     }
   ]
 }

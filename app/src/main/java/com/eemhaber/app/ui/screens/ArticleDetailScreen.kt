@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.TextDecrease
 import androidx.compose.material.icons.rounded.TextIncrease
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Web
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
@@ -36,9 +37,13 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +72,9 @@ import com.eemhaber.app.ui.components.shareText
 fun ArticleDetailScreen(
     article: NewsArticle?,
     fontScale: Float,
+    autoTranslateEn: Boolean,
+    isTranslatingThisArticle: Boolean,
+    onRequestTranslate: (NewsArticle) -> Unit,
     onAdjustFontScale: (Float) -> Unit,
     onBookmarkToggle: (NewsArticle) -> Unit,
     onBack: () -> Unit
@@ -74,6 +82,20 @@ fun ArticleDetailScreen(
     val context = LocalContext.current
     var showWebView by rememberSaveable { mutableStateOf(false) }
     var webProgress by rememberSaveable { mutableIntStateOf(0) }
+    var showTranslated by rememberSaveable(article?.id) { mutableStateOf(autoTranslateEn) }
+
+    LaunchedEffect(article?.id, showTranslated) {
+        if (article != null &&
+            article.language == "EN" &&
+            showTranslated &&
+            article.translatedContent.isNullOrBlank()
+        ) {
+            onRequestTranslate(article)
+        }
+    }
+
+    val shownTitle = article?.displayTitle(showTranslated).orEmpty()
+    val shownContent = article?.displayContent(showTranslated).orEmpty()
 
     Scaffold(
         topBar = {
@@ -132,8 +154,8 @@ fun ArticleDetailScreen(
                             onClick = {
                                 shareText(
                                     context,
-                                    article.title,
-                                    "${article.title}\n\n${article.sourceName}\n${article.link}\n\n— EEMHaber"
+                                    shownTitle,
+                                    "$shownTitle\n\n${article.sourceName}\n${article.link}\n\n— EEMHaber"
                                 )
                             }
                         ) {
@@ -210,7 +232,7 @@ fun ArticleDetailScreen(
                 ArticleArtwork(
                     imageUrl = article.imageUrl,
                     category = article.categoryEnum,
-                    contentDescription = article.title,
+                    contentDescription = shownTitle,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(210.dp)
@@ -231,15 +253,64 @@ fun ArticleDetailScreen(
                         )
                     }
                     StatusPill(
-                        label = if (article.language == "EN") "ULUSLARARASI" else "TÜRKÇE",
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        label = when {
+                            article.language == "EN" && showTranslated && !article.translatedTitle.isNullOrBlank() -> "TR ÇEVİRİ"
+                            article.language == "EN" -> "İNGİLİZCE"
+                            else -> "TÜRKÇE"
+                        },
+                        containerColor = if (article.language == "EN" && showTranslated && !article.translatedTitle.isNullOrBlank()) {
+                            Color(0xFF0D9488).copy(alpha = 0.14f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        },
+                        contentColor = if (article.language == "EN" && showTranslated && !article.translatedTitle.isNullOrBlank()) {
+                            Color(0xFF0D9488)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
                     )
+                }
+
+                if (article.language == "EN") {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        SegmentedButton(
+                            selected = showTranslated,
+                            onClick = { showTranslated = true },
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                            icon = {
+                                Icon(
+                                    Icons.Rounded.Translate,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        ) {
+                            Text("Türkçe Çeviri")
+                        }
+                        SegmentedButton(
+                            selected = !showTranslated,
+                            onClick = { showTranslated = false },
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
+                        ) {
+                            Text("Orijinal (EN)")
+                        }
+                    }
+                    if (isTranslatingThisArticle && showTranslated) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Makale Türkçeye çevriliyor...",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = article.title,
+                    text = shownTitle,
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold
@@ -256,7 +327,7 @@ fun ArticleDetailScreen(
                 val bodySize = (16f * fontScale).sp
                 val lineHeight = (25f * fontScale).sp
                 Text(
-                    text = article.content.ifBlank { article.summary },
+                    text = shownContent,
                     style = MaterialTheme.typography.bodyLarge.copy(
                         fontSize = bodySize,
                         lineHeight = lineHeight

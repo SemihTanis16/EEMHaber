@@ -43,6 +43,7 @@ import com.eemhaber.app.ui.components.NewsCompactCard
 fun BookmarksScreen(
     bookmarkedNews: List<NewsArticle>,
     bookmarkedJobs: List<JobListing>,
+    autoTranslateEn: Boolean = true,
     onArticleClick: (NewsArticle) -> Unit,
     onNewsBookmarkToggle: (NewsArticle) -> Unit,
     onJobClick: (JobListing) -> Unit,
@@ -94,6 +95,7 @@ fun BookmarksScreen(
                     items(items = bookmarkedNews, key = { it.id }) { article ->
                         NewsCompactCard(
                             article = article,
+                            preferTurkish = autoTranslateEn,
                             onClick = { onArticleClick(article) },
                             onBookmarkToggle = { onNewsBookmarkToggle(article) }
                         )
@@ -102,7 +104,7 @@ fun BookmarksScreen(
             }
         } else {
             if (bookmarkedJobs.isEmpty()) {
-                EmptyBookmarksState("Henüz kayıtlı Bursa iş ilanı yok.\nBaşvurmayı düşündüğünüz ilanları kaydedip çevrimdışı inceleyebilirsiniz.")
+                EmptyBookmarksState("Henüz kayıtlı iş ilanı yok.\nBursa ve Balıkesir ilanlarını kaydedip çevrimdışı inceleyebilirsiniz.")
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),

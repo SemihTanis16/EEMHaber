@@ -10,6 +10,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.eemhaber.app.BuildConfig
 import com.eemhaber.app.EemHaberApplication
+import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
 class BackgroundSyncWorker(
@@ -23,6 +24,10 @@ class BackgroundSyncWorker(
         return runCatching {
             repository.syncRemoteConfig()
             repository.refreshNews()
+            if (repository.autoTranslateEn.first()) {
+                repository.prepareTranslationModel()
+                repository.translatePendingEnglishNews(limit = 25)
+            }
             repository.refreshBursaJobs()
             repository.checkAppUpdate(BuildConfig.VERSION_NAME)
             Result.success()

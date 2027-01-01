@@ -9,7 +9,8 @@ data class RssSource(
     val defaultCategory: EemCategory = EemCategory.EMBEDDED_PCB,
     val requiresKeywordFilter: Boolean = false,
     val group: String = "GLOBAL_EE",
-    val defaultCompany: String? = null
+    val defaultCompany: String? = null,
+    val defaultCity: String? = null
 )
 
 object AppEndpoints {
@@ -222,7 +223,8 @@ object RssSources {
             language = "TR",
             description = "Bursa elektrik-elektronik mühendisi ilan ve alım duyuruları",
             defaultCategory = EemCategory.POWER_ENERGY,
-            group = GROUP_BURSA_JOBS
+            group = GROUP_BURSA_JOBS,
+            defaultCity = "Bursa"
         ),
         RssSource(
             id = "bursa_jobs_osb",
@@ -231,7 +233,28 @@ object RssSources {
             language = "TR",
             description = "Bursa OSB ve sanayi bölgesi mühendis alım haberleri",
             defaultCategory = EemCategory.AUTOMATION_PLC,
-            group = GROUP_BURSA_JOBS
+            group = GROUP_BURSA_JOBS,
+            defaultCity = "Bursa"
+        ),
+        RssSource(
+            id = "balikesir_jobs_eem",
+            name = "Balıkesir EEM Akışı",
+            url = "https://news.google.com/rss/search?q=Bal%C4%B1kesir+elektrik+elektronik+m%C3%BChendisi+i%C5%9F+ilan%C4%B1&hl=tr&gl=TR&ceid=TR:tr",
+            language = "TR",
+            description = "Balıkesir elektrik-elektronik mühendisi ilan ve alım duyuruları",
+            defaultCategory = EemCategory.POWER_ENERGY,
+            group = GROUP_BURSA_JOBS,
+            defaultCity = "Balıkesir"
+        ),
+        RssSource(
+            id = "balikesir_jobs_osb",
+            name = "Balıkesir OSB & Bandırma",
+            url = "https://news.google.com/rss/search?q=Bal%C4%B1kesir+OSB+OR+Band%C4%B1rma+m%C3%BChendis+istihdam+OR+i%C5%9F+ilan%C4%B1&hl=tr&gl=TR&ceid=TR:tr",
+            language = "TR",
+            description = "Balıkesir OSB, Bandırma ve çevresi mühendis alım haberleri",
+            defaultCategory = EemCategory.AUTOMATION_PLC,
+            group = GROUP_BURSA_JOBS,
+            defaultCity = "Balıkesir"
         )
     )
 }

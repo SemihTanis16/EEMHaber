@@ -54,4 +54,7 @@ interface JobDao {
 
     @Query("SELECT COUNT(*) FROM job_listings")
     suspend fun count(): Int
+
+    @Query("SELECT COUNT(*) FROM job_listings WHERE city = :city")
+    suspend fun countByCity(city: String): Int
 }

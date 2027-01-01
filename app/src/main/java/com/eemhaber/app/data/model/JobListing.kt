@@ -8,6 +8,7 @@ data class JobListing(
     @PrimaryKey val id: String,
     val title: String,
     val company: String,
+    val city: String = "Bursa",
     val district: String,
     val osbZone: String? = null,
     val category: String,
@@ -28,9 +29,9 @@ data class JobListing(
 
     val locationLabel: String
         get() = if (!osbZone.isNullOrBlank() && osbZone != district) {
-            "$district • $osbZone"
+            "$city • $district • $osbZone"
         } else {
-            district
+            "$city • $district"
         }
 
     val skillTags: List<String>
@@ -45,6 +46,15 @@ object JobSourceType {
     const val REMOTE_CURATED = "REMOTE_CURATED"
     const val USER = "USER"
     const val SAMPLE = "SAMPLE"
+}
+
+object JobCities {
+    const val ALL = "Tümü"
+    const val BURSA = "Bursa"
+    const val BALIKESIR = "Balıkesir"
+
+    val all: List<String> = listOf(ALL, BURSA, BALIKESIR)
+    val selectable: List<String> = listOf(BURSA, BALIKESIR)
 }
 
 object BursaTaxonomy {
@@ -98,6 +108,51 @@ object BursaTaxonomy {
     val filterWorkModes: List<String> = listOf("Tümü") + workModes
 }
 
+object BalikesirTaxonomy {
+    val districts: List<String> = listOf(
+        "Altıeylül",
+        "Karesi",
+        "Bandırma",
+        "Edremit",
+        "Gönen",
+        "Susurluk",
+        "Burhaniye",
+        "Ayvalık",
+        "Balıkesir OSB",
+        "Bandırma OSB",
+        "Gönen OSB",
+        "BAÜN Teknokent"
+    )
+
+    val osbZones: List<String> = listOf(
+        "",
+        "Balıkesir OSB",
+        "Bandırma OSB",
+        "Gönen OSB",
+        "BAÜN Teknokent",
+        "Balıkesir Merkez",
+        "Edremit Körfez"
+    )
+}
+
+object RegionalTaxonomy {
+    fun filterDistrictsForCity(city: String): List<String> = when (city) {
+        JobCities.BURSA -> listOf("Tümü") + BursaTaxonomy.districts
+        JobCities.BALIKESIR -> listOf("Tümü") + BalikesirTaxonomy.districts
+        else -> listOf("Tümü") + (BursaTaxonomy.districts + BalikesirTaxonomy.districts).distinct()
+    }
+
+    fun districtsForCity(city: String): List<String> = when (city) {
+        JobCities.BALIKESIR -> BalikesirTaxonomy.districts
+        else -> BursaTaxonomy.districts
+    }
+
+    fun osbZonesForCity(city: String): List<String> = when (city) {
+        JobCities.BALIKESIR -> BalikesirTaxonomy.osbZones
+        else -> BursaTaxonomy.osbZones
+    }
+}
+
 data class JobPortalLink(
     val id: String,
     val name: String,
@@ -109,14 +164,14 @@ data class JobPortalLink(
 object BursaJobPortals {
     val links: List<JobPortalLink> = listOf(
         JobPortalLink(
-            id = "kariyernet",
+            id = "bursa_kariyernet",
             name = "Kariyer.net",
             subtitle = "Bursa EEM",
             url = "https://www.kariyer.net/is-ilanlari/bursa+elektrik+elektronik+muhendisi",
             colorHex = 0xFF7B2CBF
         ),
         JobPortalLink(
-            id = "linkedin",
+            id = "bursa_linkedin",
             name = "LinkedIn",
             subtitle = "Bursa İşleri",
             url = "https://www.linkedin.com/jobs/search/?keywords=Elektrik%20Elektronik%20M%C3%BChendisi&location=Bursa%2C%20T%C3%BCrkiye",
@@ -130,18 +185,64 @@ object BursaJobPortals {
             colorHex = 0xFF1D4ED8
         ),
         JobPortalLink(
-            id = "indeed",
+            id = "bursa_indeed",
             name = "Indeed",
             subtitle = "Bursa EE",
             url = "https://tr.indeed.com/jobs?q=elektrik+elektronik+m%C3%BChendisi&l=Bursa",
             colorHex = 0xFF2164F3
         ),
         JobPortalLink(
-            id = "youthall",
+            id = "bursa_youthall",
             name = "Youthall",
-            subtitle = "Staj & Mezun",
+            subtitle = "Bursa Staj",
             url = "https://www.youthall.com/tr/jobs/?q=Bursa+m%C3%BChendis",
             colorHex = 0xFF0D9488
         )
     )
+}
+
+object RegionalJobPortals {
+    val balikesirLinks: List<JobPortalLink> = listOf(
+        JobPortalLink(
+            id = "balikesir_kariyernet",
+            name = "Kariyer.net",
+            subtitle = "Balıkesir EEM",
+            url = "https://www.kariyer.net/is-ilanlari/balikesir+elektrik+elektronik+muhendisi",
+            colorHex = 0xFF7B2CBF
+        ),
+        JobPortalLink(
+            id = "balikesir_linkedin",
+            name = "LinkedIn",
+            subtitle = "Balıkesir İşleri",
+            url = "https://www.linkedin.com/jobs/search/?keywords=Elektrik%20Elektronik%20M%C3%BChendisi&location=Bal%C4%B1kesir%2C%20T%C3%BCrkiye",
+            colorHex = 0xFF0A66C2
+        ),
+        JobPortalLink(
+            id = "iskur",
+            name = "İŞKUR",
+            subtitle = "Açık İşler",
+            url = "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
+            colorHex = 0xFF1D4ED8
+        ),
+        JobPortalLink(
+            id = "balikesir_indeed",
+            name = "Indeed",
+            subtitle = "Balıkesir EE",
+            url = "https://tr.indeed.com/jobs?q=elektrik+elektronik+m%C3%BChendisi&l=Bal%C4%B1kesir",
+            colorHex = 0xFF2164F3
+        ),
+        JobPortalLink(
+            id = "balikesir_youthall",
+            name = "Youthall",
+            subtitle = "Balıkesir Staj",
+            url = "https://www.youthall.com/tr/jobs/?q=Bal%C4%B1kesir+m%C3%BChendis",
+            colorHex = 0xFF0D9488
+        )
+    )
+
+    fun linksForCity(city: String): List<JobPortalLink> = when (city) {
+        JobCities.BURSA -> BursaJobPortals.links
+        JobCities.BALIKESIR -> balikesirLinks
+        else -> (BursaJobPortals.links + balikesirLinks).distinctBy { it.id }
+    }
 }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -38,6 +39,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -60,6 +62,7 @@ import com.eemhaber.app.data.model.NewsLanguageFilter
 import com.eemhaber.app.data.model.SemiconductorCompanies
 import com.eemhaber.app.data.model.ThemeMode
 import com.eemhaber.app.data.remote.ReleaseInfo
+import com.eemhaber.app.data.remote.TranslationModelState
 import com.eemhaber.app.ui.components.InfoBanner
 import com.eemhaber.app.ui.components.NewsCompactCard
 import com.eemhaber.app.ui.components.NewsHeroCard
@@ -74,6 +77,9 @@ fun NewsFeedScreen(
     articles: List<NewsArticle>,
     filterState: NewsFilterState,
     isRefreshing: Boolean,
+    isTranslating: Boolean,
+    autoTranslateEn: Boolean,
+    translationModelState: TranslationModelState,
     bannerMessage: String?,
     lastSyncAt: Long,
     themeMode: ThemeMode,
@@ -85,6 +91,7 @@ fun NewsFeedScreen(
     onCompanyChange: (String) -> Unit,
     onResetFilters: () -> Unit,
     onRefresh: () -> Unit,
+    onToggleAutoTranslate: () -> Unit,
     onCycleTheme: () -> Unit,
     onInstallUpdate: () -> Unit,
     onDismissUpdate: () -> Unit,
@@ -128,6 +135,17 @@ fun NewsFeedScreen(
                 }
             },
             actions = {
+                IconButton(onClick = onToggleAutoTranslate) {
+                    Icon(
+                        imageVector = Icons.Rounded.Translate,
+                        contentDescription = if (autoTranslateEn) "Türkçe çeviri açık" else "Türkçe çeviri kapalı",
+                        tint = if (autoTranslateEn) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
                 IconButton(onClick = { showSearch = !showSearch }) {
                     Icon(
                         imageVector = if (showSearch) Icons.Rounded.Close else Icons.Rounded.Search,
@@ -207,7 +225,6 @@ fun NewsFeedScreen(
             }
         }
 
-        // Major semiconductor company quick filter strip
         if (filterState.category == EemCategory.ALL ||
             filterState.category == EemCategory.SEMICONDUCTOR ||
             filterState.selectedCompany != "Tümü"
@@ -295,6 +312,43 @@ fun NewsFeedScreen(
                         }
                     }
 
+                    if (isTranslating || translationModelState == TranslationModelState.DOWNLOADING) {
+                        item(key = "translating_banner") {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Rounded.Translate,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = if (translationModelState == TranslationModelState.DOWNLOADING) {
+                                                "Türkçe çeviri modeli hazırlanıyor..."
+                                            } else {
+                                                "İngilizce haberler Türkçeye çevriliyor..."
+                                            },
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                                        )
+                                    }
+                                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                }
+                            }
+                        }
+                    }
+
                     if (!bannerMessage.isNullOrBlank()) {
                         item(key = "news_banner") {
                             InfoBanner(message = bannerMessage)
@@ -305,6 +359,7 @@ fun NewsFeedScreen(
                     item(key = "hero_${hero.id}") {
                         NewsHeroCard(
                             article = hero,
+                            preferTurkish = autoTranslateEn,
                             onClick = { onArticleClick(hero) },
                             onBookmarkToggle = { onBookmarkToggle(hero) }
                         )
@@ -316,6 +371,7 @@ fun NewsFeedScreen(
                     ) { article ->
                         NewsCompactCard(
                             article = article,
+                            preferTurkish = autoTranslateEn,
                             onClick = { onArticleClick(article) },
                             onBookmarkToggle = { onBookmarkToggle(article) }
                         )

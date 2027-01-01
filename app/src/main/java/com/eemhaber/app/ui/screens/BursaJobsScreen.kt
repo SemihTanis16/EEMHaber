@@ -37,6 +37,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -53,9 +56,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.eemhaber.app.data.model.BursaJobPortals
 import com.eemhaber.app.data.model.BursaTaxonomy
+import com.eemhaber.app.data.model.JobCities
 import com.eemhaber.app.data.model.JobListing
+import com.eemhaber.app.data.model.RegionalJobPortals
+import com.eemhaber.app.data.model.RegionalTaxonomy
 import com.eemhaber.app.ui.components.InfoBanner
 import com.eemhaber.app.ui.components.JobCard
 import com.eemhaber.app.ui.components.openExternalUrl
@@ -70,6 +75,7 @@ fun BursaJobsScreen(
     isRefreshing: Boolean,
     bannerMessage: String?,
     onQueryChange: (String) -> Unit,
+    onCityChange: (String) -> Unit,
     onDistrictChange: (String) -> Unit,
     onExperienceChange: (String) -> Unit,
     onWorkModeChange: (String) -> Unit,
@@ -84,6 +90,9 @@ fun BursaJobsScreen(
     val context = LocalContext.current
     var showSearch by rememberSaveable { mutableStateOf(false) }
     var showExtraFilters by rememberSaveable { mutableStateOf(false) }
+
+    val districtOptions = RegionalTaxonomy.filterDistrictsForCity(filterState.city)
+    val portalLinks = RegionalJobPortals.linksForCity(filterState.city)
 
     Scaffold(
         modifier = modifier,
@@ -115,7 +124,7 @@ fun BursaJobsScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = "Bursa EEM İş İlanları",
+                                text = "Bursa & Balıkesir İlanları",
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
@@ -143,6 +152,26 @@ fun BursaJobsScreen(
                 }
             )
 
+            // City switcher (Tümü | Bursa | Balıkesir)
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp)
+            ) {
+                JobCities.all.forEachIndexed { index, city ->
+                    SegmentedButton(
+                        selected = filterState.city == city,
+                        onClick = { onCityChange(city) },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = index,
+                            count = JobCities.all.size
+                        )
+                    ) {
+                        Text(city, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+
             if (showSearch) {
                 OutlinedTextField(
                     value = filterState.query,
@@ -150,7 +179,7 @@ fun BursaJobsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp),
-                    placeholder = { Text("Pozisyon, firma, NOSAB, SiC, PLC, STM32 ara...") },
+                    placeholder = { Text("Pozisyon, firma, NOSAB, Balıkesir OSB, Bandırma, PLC...") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
@@ -171,7 +200,7 @@ fun BursaJobsScreen(
                     .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                BursaTaxonomy.filterDistricts.forEach { district ->
+                districtOptions.forEach { district ->
                     FilterChip(
                         selected = filterState.district == district,
                         onClick = { onDistrictChange(district) },
@@ -249,7 +278,11 @@ fun BursaJobsScreen(
                     item(key = "portal_strip") {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "Hızlı Bursa İlan Aramaları",
+                                text = when (filterState.city) {
+                                    JobCities.BURSA -> "Hızlı Bursa İlan Aramaları"
+                                    JobCities.BALIKESIR -> "Hızlı Balıkesir İlan Aramaları"
+                                    else -> "Hızlı Bölgesel İlan Aramaları"
+                                },
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -259,7 +292,7 @@ fun BursaJobsScreen(
                                     .horizontalScroll(rememberScrollState()),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                BursaJobPortals.links.forEach { portal ->
+                                portalLinks.forEach { portal ->
                                     val accent = Color(portal.colorHex)
                                     Card(
                                         modifier = Modifier.clickable {
@@ -324,7 +357,7 @@ fun BursaJobsScreen(
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = "Seçilen filtrelere uygun Bursa ilanı yok.",
+                                        text = "Seçilen filtrelere uygun ilan yok.",
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     TextButton(onClick = onResetFilters) {

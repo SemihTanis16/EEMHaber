@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,6 +52,7 @@ import com.eemhaber.app.data.model.RssSources
 import com.eemhaber.app.data.model.SyncIntervalHours
 import com.eemhaber.app.data.model.ThemeMode
 import com.eemhaber.app.data.remote.ReleaseInfo
+import com.eemhaber.app.data.remote.TranslationModelState
 import com.eemhaber.app.ui.components.StatusPill
 import com.eemhaber.app.ui.components.formatDateTimeTr
 import com.eemhaber.app.ui.components.openExternalUrl
@@ -59,6 +61,11 @@ import com.eemhaber.app.ui.components.openExternalUrl
 @Composable
 fun SettingsScreen(
     themeMode: ThemeMode,
+    autoTranslateEn: Boolean,
+    translationModelState: TranslationModelState,
+    isTranslatingNews: Boolean,
+    translatedEnglishCount: Int,
+    totalEnglishCount: Int,
     activeSources: List<RssSource>,
     disabledSourceIds: Set<String>,
     totalNewsCount: Int,
@@ -71,6 +78,8 @@ fun SettingsScreen(
     isCheckingUpdate: Boolean,
     updateDownloadProgress: Int?,
     onThemeChange: (ThemeMode) -> Unit,
+    onAutoTranslateChange: (Boolean) -> Unit,
+    onTranslatePendingNow: () -> Unit,
     onSyncIntervalChange: (Int) -> Unit,
     onSyncRemoteCatalog: () -> Unit,
     onCheckUpdate: () -> Unit,
@@ -107,6 +116,81 @@ fun SettingsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Translation Card
+            item(key = "translation_card") {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Translate,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.secondary
+                                )
+                                Column {
+                                    Text(
+                                        "İngilizce → Türkçe Çeviri",
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        "Cihaz içi ML Kit + çevrimiçi yedek çeviri",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            Switch(
+                                checked = autoTranslateEn,
+                                onCheckedChange = onAutoTranslateChange
+                            )
+                        }
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            StatusPill(
+                                label = translationModelState.label,
+                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                            Text(
+                                text = "Çevrilen: $translatedEnglishCount / $totalEnglishCount EN haber",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        if (isTranslatingNews) {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        }
+                        OutlinedButton(
+                            onClick = onTranslatePendingNow,
+                            enabled = !isTranslatingNews,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Rounded.Translate, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(if (isTranslatingNews) "Çevriliyor..." else "İngilizce Haberleri Şimdi Çevir")
+                        }
+                    }
+                }
+            }
+
             // OTA & App Auto-Update Card
             item(key = "updates_card") {
                 Card(
@@ -134,7 +218,7 @@ fun SettingsScreen(
                             )
                         }
                         Text(
-                            text = "Haber kaynakları ve Bursa rehber ilanları GitHub üzerinden otomatik çekilir; yeni kaynak veya ilan eklendiğinde APK'yı yeniden yüklemeniz gerekmez.",
+                            text = "Haber kaynakları ile Bursa & Balıkesir rehber ilanları GitHub üzerinden otomatik çekilir; yeni kaynak eklendiğinde APK'yı yeniden kurmanız gerekmez.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -148,10 +232,7 @@ fun SettingsScreen(
                                 SegmentedButton(
                                     selected = syncIntervalHours == item.hours,
                                     onClick = { onSyncIntervalChange(item.hours) },
-                                    shape = SegmentedButtonDefaults.itemShape(
-                                        index = index,
-                                        count = intervals.size
-                                    )
+                                    shape = SegmentedButtonDefaults.itemShape(index = index, count = intervals.size)
                                 ) {
                                     Text(item.shortLabel, style = MaterialTheme.typography.labelMedium)
                                 }
@@ -173,22 +254,16 @@ fun SettingsScreen(
 
                         HorizontalDivider()
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column {
-                                Text(
-                                    "Uygulama Sürümü: v${BuildConfig.VERSION_NAME}",
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text(
-                                    "Yeni APK sürümlerini GitHub Releases'ten kontrol eder.",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
+                        Column {
+                            Text(
+                                "Uygulama Sürümü: v${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                "Yeni APK sürümlerini GitHub Releases'ten kontrol eder.",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
 
                         if (availableUpdate != null) {
@@ -249,10 +324,7 @@ fun SettingsScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             if (isCheckingUpdate) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(16.dp),
-                                    strokeWidth = 2.dp
-                                )
+                                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text("Kontrol ediliyor...")
                             } else {
@@ -306,7 +378,7 @@ fun SettingsScreen(
                     ) {
                         Text("Çevrimdışı Önbellek", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Haber: $totalNewsCount • Bursa ilan: $totalJobsCount • Aktif kaynak: ${activeSources.count { it.id !in disabledSourceIds }}/${activeSources.size}",
+                            text = "Haber: $totalNewsCount • İş ilanı: $totalJobsCount • Aktif kaynak: ${activeSources.count { it.id !in disabledSourceIds }}/${activeSources.size}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -316,7 +388,7 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = "Bursa ilan son güncelleme: ${formatDateTimeTr(lastJobsSyncAt)}",
+                            text = "İlan son güncelleme: ${formatDateTimeTr(lastJobsSyncAt)}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -366,10 +438,7 @@ fun SettingsScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        Text(
-                                            text = source.name,
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
+                                        Text(text = source.name, style = MaterialTheme.typography.titleMedium)
                                         StatusPill(
                                             label = source.language,
                                             containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -416,7 +485,7 @@ fun SettingsScreen(
                         HorizontalDivider()
                         Text("Sürüm: v${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            "Elektrik-elektronik mühendisliği, büyük yarı iletken firmaları (NVIDIA, AMD, Intel, Arm, TSMC, ASML, Qualcomm, Infineon, ST, TI, NXP, Micron) ve Bursa OSB iş ilanlarını tek uygulamada birleştirir.",
+                            "Elektrik-elektronik mühendisliği, büyük yarı iletken firmaları, otomatik İngilizce→Türkçe çeviri ve Bursa & Balıkesir OSB iş ilanlarını tek uygulamada birleştirir.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

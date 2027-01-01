@@ -11,22 +11,26 @@ import java.io.File
 
 class RemoteConfigParserTest {
     @Test
-    fun parsesRepositoryRemoteFeedsAndBursaJobsJson() {
+    fun parsesRepositoryRemoteFeedsAndBursaBalikesirJobsJson() {
         val feedsFile = listOf(File("../remote/feeds.json"), File("remote/feeds.json"))
             .firstOrNull { it.exists() }
         assertNotNull("remote/feeds.json bulunmalı", feedsFile)
         val catalog = RemoteConfigFetcher.parseFeedsJson(feedsFile!!.readText())
+        assertEquals(2, catalog.configVersion)
         assertEquals(19, catalog.newsSources.size)
-        assertEquals(2, catalog.bursaJobSources.size)
+        assertEquals(4, catalog.bursaJobSources.size)
         assertTrue(catalog.newsSources.any { it.id == "nvidia_newsroom" && it.defaultCompany == "NVIDIA" })
-        assertTrue(catalog.newsSources.any { it.id == "gnews_semi_giants" })
+        assertTrue(catalog.bursaJobSources.any { it.id == "balikesir_jobs_eem" && it.defaultCity == "Balıkesir" })
+        assertTrue(catalog.bursaJobSources.any { it.id == "balikesir_jobs_osb" && it.defaultCity == "Balıkesir" })
 
         val jobsFile = listOf(File("../remote/bursa_jobs.json"), File("remote/bursa_jobs.json"))
             .firstOrNull { it.exists() }
         assertNotNull("remote/bursa_jobs.json bulunmalı", jobsFile)
         val jobs = RemoteConfigFetcher.parseBursaJobsJson(jobsFile!!.readText())
-        assertTrue(jobs.size >= 3)
+        assertTrue(jobs.size >= 6)
         assertTrue(jobs.all { it.sourceType == JobSourceType.REMOTE_CURATED })
+        assertTrue(jobs.any { it.city == "Bursa" })
+        assertTrue(jobs.any { it.city == "Balıkesir" })
     }
 
     @Test
@@ -35,7 +39,7 @@ class RemoteConfigParserTest {
             {
               "tag_name": "v1.2.0",
               "name": "EEMHaber v1.2.0",
-              "body": "Yeni kaynaklar eklendi",
+              "body": "Otomatik Türkçe çeviri ve Balıkesir iş ilanları eklendi",
               "html_url": "https://github.com/SemihTanis16/EEMHaber/releases/tag/v1.2.0",
               "assets": [
                 {

@@ -34,7 +34,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.eemhaber.app.data.model.BursaTaxonomy
 import com.eemhaber.app.data.model.EemCategory
+import com.eemhaber.app.data.model.JobCities
 import com.eemhaber.app.data.model.JobListing
+import com.eemhaber.app.data.model.RegionalTaxonomy
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,6 +46,7 @@ fun AddEditJobScreen(
         existingId: String?,
         title: String,
         company: String,
+        city: String,
         district: String,
         osbZone: String?,
         category: String,
@@ -59,6 +62,7 @@ fun AddEditJobScreen(
 ) {
     var title by remember { mutableStateOf("") }
     var company by remember { mutableStateOf("") }
+    var city by remember { mutableStateOf(JobCities.BURSA) }
     var district by remember { mutableStateOf(BursaTaxonomy.districts.first()) }
     var osbZone by remember { mutableStateOf("") }
     var category by remember { mutableStateOf(EemCategory.EMBEDDED_PCB.name) }
@@ -75,6 +79,7 @@ fun AddEditJobScreen(
         if (existingJob != null) {
             title = existingJob.title
             company = existingJob.company
+            city = existingJob.city
             district = existingJob.district
             osbZone = existingJob.osbZone.orEmpty()
             category = existingJob.category
@@ -88,12 +93,15 @@ fun AddEditJobScreen(
         }
     }
 
+    val cityDistricts = RegionalTaxonomy.districtsForCity(city)
+    val cityOsbs = RegionalTaxonomy.osbZonesForCity(city)
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        if (existingJob == null) "Bursa İş İlanı Ekle" else "İlanı Düzenle",
+                        if (existingJob == null) "İş İlanı Ekle (Bursa / Balıkesir)" else "İlanı Düzenle",
                         style = MaterialTheme.typography.titleMedium
                     )
                 },
@@ -134,15 +142,23 @@ fun AddEditJobScreen(
                 value = company,
                 onValueChange = { company = it; errorMessage = null },
                 label = { Text("Firma / Kurum Adı *") },
-                placeholder = { Text("Örn: Bursa Otomotiv Ar-Ge A.Ş.") },
+                placeholder = { Text("Örn: Balıkesir OSB Enerji A.Ş.") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            SelectorRow("Bursa İlçe / Bölge", BursaTaxonomy.districts, district) { district = it }
+            SelectorRow("Şehir", JobCities.selectable, city) { newCity ->
+                if (newCity != city) {
+                    city = newCity
+                    district = RegionalTaxonomy.districtsForCity(newCity).first()
+                    osbZone = ""
+                }
+            }
+
+            SelectorRow("$city İlçe / Bölge", cityDistricts, district) { district = it }
             SelectorRow(
                 label = "OSB / Teknopark (Opsiyonel)",
-                options = BursaTaxonomy.osbZones,
+                options = cityOsbs,
                 selected = osbZone,
                 labelMapper = { it.ifBlank { "Belirtilmedi" } },
                 onSelect = { osbZone = it }
@@ -171,7 +187,7 @@ fun AddEditJobScreen(
                 value = requirements,
                 onValueChange = { requirements = it },
                 label = { Text("Yetkinlikler (Virgülle ayırın)") },
-                placeholder = { Text("Örn: STM32, C/C++, SiC, Altium, CAN Bus") },
+                placeholder = { Text("Örn: STM32, C/C++, SiC, Altium, SCADA") },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -211,6 +227,7 @@ fun AddEditJobScreen(
                             existingJob?.id,
                             title,
                             company,
+                            city,
                             district,
                             osbZone.takeIf { it.isNotBlank() },
                             category,

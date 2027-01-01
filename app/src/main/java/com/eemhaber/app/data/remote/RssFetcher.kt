@@ -121,7 +121,10 @@ class RssFetcher(
 
     private fun mapToBursaJob(raw: RawFeedItem, source: RssSource): JobListing {
         val combinedText = "${raw.title} ${raw.description}"
-        val (district, osbZone) = CategoryClassifier.detectBursaDistrict(combinedText)
+        val (city, district, osbZone) = CategoryClassifier.detectCityAndDistrict(
+            text = combinedText,
+            defaultCity = source.defaultCity ?: "Bursa"
+        )
         val category = CategoryClassifier.classify(
             title = raw.title,
             summary = raw.description,
@@ -137,6 +140,7 @@ class RssFetcher(
             id = id,
             title = cleanTitle,
             company = publisher,
+            city = city,
             district = district,
             osbZone = osbZone,
             category = category.name,
@@ -144,7 +148,7 @@ class RssFetcher(
             workMode = CategoryClassifier.detectWorkMode(combinedText),
             salaryRange = null,
             description = raw.content.ifBlank { raw.description },
-            requirements = listOf("Bursa", osbZone ?: district, category.shortName).joinToString(", "),
+            requirements = listOf(city, osbZone ?: district, category.shortName).joinToString(", "),
             applyUrl = raw.link,
             contactInfo = "Kaynak duyuru üzerinden başvuru",
             sourceType = JobSourceType.LIVE_RSS,

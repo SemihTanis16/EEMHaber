@@ -1,6 +1,7 @@
 package com.eemhaber.app.data.local
 
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -23,6 +24,7 @@ class PreferencesManager(private val context: Context) {
         val LAST_JOBS_SYNC = longPreferencesKey("last_jobs_sync_at")
         val READER_FONT_SCALE = floatPreferencesKey("reader_font_scale")
         val SYNC_INTERVAL_HOURS = intPreferencesKey("sync_interval_hours")
+        val AUTO_TRANSLATE_EN = booleanPreferencesKey("auto_translate_en")
         val CACHED_REMOTE_FEEDS_JSON = stringPreferencesKey("cached_remote_feeds_json")
         val LAST_REMOTE_CONFIG_SYNC = longPreferencesKey("last_remote_config_sync_at")
         val LATEST_AVAILABLE_VERSION = stringPreferencesKey("latest_available_version")
@@ -56,6 +58,10 @@ class PreferencesManager(private val context: Context) {
 
     val syncIntervalHours: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[Keys.SYNC_INTERVAL_HOURS] ?: 3
+    }
+
+    val autoTranslateEn: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[Keys.AUTO_TRANSLATE_EN] ?: true
     }
 
     val cachedRemoteFeedsJson: Flow<String?> = context.dataStore.data.map { prefs ->
@@ -111,6 +117,10 @@ class PreferencesManager(private val context: Context) {
 
     suspend fun setSyncIntervalHours(hours: Int) {
         context.dataStore.edit { it[Keys.SYNC_INTERVAL_HOURS] = hours }
+    }
+
+    suspend fun setAutoTranslateEn(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.AUTO_TRANSLATE_EN] = enabled }
     }
 
     suspend fun saveRemoteFeedsJson(json: String, timestamp: Long) {

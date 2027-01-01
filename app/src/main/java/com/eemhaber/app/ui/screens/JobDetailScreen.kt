@@ -102,10 +102,10 @@ fun JobDetailScreen(
                                     job.title,
                                     buildString {
                                         append("${job.title}\n")
-                                        append("${job.company} • Bursa (${job.locationLabel})\n")
+                                        append("${job.company} • ${job.locationLabel}\n")
                                         append("${job.workMode} • ${job.experienceLevel}\n")
                                         if (!job.applyUrl.isNullOrBlank()) append("\n${job.applyUrl}\n")
-                                        append("\n— EEMHaber Bursa İlanları")
+                                        append("\n— EEMHaber İş İlanları")
                                     }
                                 )
                             }
@@ -160,7 +160,7 @@ fun JobDetailScreen(
 
             if (job.sourceType == JobSourceType.SAMPLE || job.sourceType == JobSourceType.REMOTE_CURATED) {
                 InfoBanner(
-                    message = "Bu kayıt Bursa mühendislik ilan rehberinden gelir. Başvur butonu ilgili canlı iş arama portalını açar."
+                    message = "Bu kayıt bölgesel mühendislik ilan rehberinden gelir. Başvur butonu ilgili canlı iş arama portalını açar."
                 )
             }
 
@@ -175,7 +175,7 @@ fun JobDetailScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     DetailRow(Icons.Rounded.Business, "Şirket / Kaynak", job.company)
-                    DetailRow(Icons.Rounded.LocationOn, "Konum", "Bursa / ${job.locationLabel}")
+                    DetailRow(Icons.Rounded.LocationOn, "Konum", job.locationLabel)
                     DetailRow(
                         Icons.Rounded.WorkOutline,
                         "Çalışma & Deneyim",

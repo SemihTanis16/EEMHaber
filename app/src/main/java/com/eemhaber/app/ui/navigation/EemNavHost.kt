@@ -64,7 +64,7 @@ private data class BottomNavItem(
 
 private val bottomNavItems = listOf(
     BottomNavItem(AppRoute.News.route, "Haberler", Icons.Rounded.Newspaper),
-    BottomNavItem(AppRoute.Jobs.route, "Bursa İlan", Icons.Rounded.Work),
+    BottomNavItem(AppRoute.Jobs.route, "İş İlanları", Icons.Rounded.Work),
     BottomNavItem(AppRoute.Bookmarks.route, "Kaydedilenler", Icons.Rounded.Bookmark),
     BottomNavItem(AppRoute.Settings.route, "Ayarlar", Icons.Rounded.Settings)
 )
@@ -118,6 +118,9 @@ fun EemNavHost(viewModel: EemViewModel) {
                 val articles by viewModel.filteredNews.collectAsStateWithLifecycle()
                 val filter by viewModel.newsFilter.collectAsStateWithLifecycle()
                 val isRefreshing by viewModel.isRefreshingNews.collectAsStateWithLifecycle()
+                val isTranslating by viewModel.isTranslatingNews.collectAsStateWithLifecycle()
+                val autoTranslate by viewModel.autoTranslateEn.collectAsStateWithLifecycle()
+                val modelState by viewModel.translationModelState.collectAsStateWithLifecycle()
                 val banner by viewModel.newsBanner.collectAsStateWithLifecycle()
                 val lastSync by viewModel.lastNewsSyncAt.collectAsStateWithLifecycle()
                 val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -128,6 +131,9 @@ fun EemNavHost(viewModel: EemViewModel) {
                     articles = articles,
                     filterState = filter,
                     isRefreshing = isRefreshing,
+                    isTranslating = isTranslating,
+                    autoTranslateEn = autoTranslate,
+                    translationModelState = modelState,
                     bannerMessage = banner,
                     lastSyncAt = lastSync,
                     themeMode = themeMode,
@@ -139,6 +145,7 @@ fun EemNavHost(viewModel: EemViewModel) {
                     onCompanyChange = viewModel::updateNewsCompany,
                     onResetFilters = viewModel::resetNewsFilters,
                     onRefresh = { viewModel.refreshNews() },
+                    onToggleAutoTranslate = viewModel::toggleAutoTranslateEn,
                     onCycleTheme = viewModel::cycleThemeMode,
                     onInstallUpdate = { viewModel.downloadAndInstallUpdate(context) },
                     onDismissUpdate = viewModel::dismissUpdateBanner,
@@ -161,6 +168,7 @@ fun EemNavHost(viewModel: EemViewModel) {
                     isRefreshing = isRefreshing,
                     bannerMessage = banner,
                     onQueryChange = viewModel::updateJobsQuery,
+                    onCityChange = viewModel::updateJobsCity,
                     onDistrictChange = viewModel::updateJobsDistrict,
                     onExperienceChange = viewModel::updateJobsExperience,
                     onWorkModeChange = viewModel::updateJobsWorkMode,
@@ -178,10 +186,12 @@ fun EemNavHost(viewModel: EemViewModel) {
             composable(AppRoute.Bookmarks.route) {
                 val savedNews by viewModel.bookmarkedNews.collectAsStateWithLifecycle()
                 val savedJobs by viewModel.bookmarkedJobs.collectAsStateWithLifecycle()
+                val autoTranslate by viewModel.autoTranslateEn.collectAsStateWithLifecycle()
 
                 BookmarksScreen(
                     bookmarkedNews = savedNews,
                     bookmarkedJobs = savedJobs,
+                    autoTranslateEn = autoTranslate,
                     onArticleClick = { article ->
                         navController.navigate(AppRoute.ArticleDetail.create(article.id))
                     },
@@ -195,6 +205,11 @@ fun EemNavHost(viewModel: EemViewModel) {
 
             composable(AppRoute.Settings.route) {
                 val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+                val autoTranslate by viewModel.autoTranslateEn.collectAsStateWithLifecycle()
+                val modelState by viewModel.translationModelState.collectAsStateWithLifecycle()
+                val isTranslating by viewModel.isTranslatingNews.collectAsStateWithLifecycle()
+                val translatedCount by viewModel.translatedEnglishCount.collectAsStateWithLifecycle()
+                val totalEnCount by viewModel.totalEnglishCount.collectAsStateWithLifecycle()
                 val activeSources by viewModel.activeNewsSources.collectAsStateWithLifecycle()
                 val disabledIds by viewModel.disabledSourceIds.collectAsStateWithLifecycle()
                 val allNews by viewModel.allNews.collectAsStateWithLifecycle()
@@ -209,6 +224,11 @@ fun EemNavHost(viewModel: EemViewModel) {
 
                 SettingsScreen(
                     themeMode = themeMode,
+                    autoTranslateEn = autoTranslate,
+                    translationModelState = modelState,
+                    isTranslatingNews = isTranslating,
+                    translatedEnglishCount = translatedCount,
+                    totalEnglishCount = totalEnCount,
                     activeSources = activeSources,
                     disabledSourceIds = disabledIds,
                     totalNewsCount = allNews.size,
@@ -221,6 +241,8 @@ fun EemNavHost(viewModel: EemViewModel) {
                     isCheckingUpdate = isCheckingUpdate,
                     updateDownloadProgress = updateProgress,
                     onThemeChange = viewModel::setThemeMode,
+                    onAutoTranslateChange = viewModel::setAutoTranslateEn,
+                    onTranslatePendingNow = viewModel::translateAllPendingNow,
                     onSyncIntervalChange = { hours -> viewModel.setSyncInterval(context, hours) },
                     onSyncRemoteCatalog = viewModel::syncRemoteCatalogNow,
                     onCheckUpdate = { viewModel.checkForAppUpdate(manual = true) },
@@ -240,10 +262,15 @@ fun EemNavHost(viewModel: EemViewModel) {
                 val article by viewModel.observeArticle(articleId)
                     .collectAsStateWithLifecycle(initialValue = null)
                 val fontScale by viewModel.readerFontScale.collectAsStateWithLifecycle()
+                val autoTranslate by viewModel.autoTranslateEn.collectAsStateWithLifecycle()
+                val translatingId by viewModel.translatingArticleId.collectAsStateWithLifecycle()
 
                 ArticleDetailScreen(
                     article = article,
                     fontScale = fontScale,
+                    autoTranslateEn = autoTranslate,
+                    isTranslatingThisArticle = article != null && translatingId == article?.id,
+                    onRequestTranslate = viewModel::ensureArticleTranslated,
                     onAdjustFontScale = viewModel::adjustReaderFontScale,
                     onBookmarkToggle = viewModel::toggleNewsBookmark,
                     onBack = { navController.popBackStack() }
@@ -291,11 +318,12 @@ fun EemNavHost(viewModel: EemViewModel) {
 
                 AddEditJobScreen(
                     existingJob = existingJob,
-                    onSave = { id, title, company, district, osbZone, category, exp, mode, salary, desc, req, url, contact ->
+                    onSave = { id, title, company, city, district, osbZone, category, exp, mode, salary, desc, req, url, contact ->
                         viewModel.saveUserJob(
                             existingId = id,
                             title = title,
                             company = company,
+                            city = city,
                             district = district,
                             osbZone = osbZone,
                             category = category,

@@ -81,6 +81,7 @@ class RemoteConfigFetcher(
                 val reqFilter = obj.optBoolean("requiresKeywordFilter", false)
                 val group = obj.optString("group", defaultGroup).trim().ifBlank { defaultGroup }
                 val defaultCompany = obj.optString("defaultCompany", "").trim().takeIf { it.isNotBlank() }
+                val defaultCity = obj.optString("defaultCity", "").trim().takeIf { it.isNotBlank() }
                 list.add(
                     RssSource(
                         id = id,
@@ -91,7 +92,8 @@ class RemoteConfigFetcher(
                         defaultCategory = defaultCat,
                         requiresKeywordFilter = reqFilter,
                         group = group,
-                        defaultCompany = defaultCompany
+                        defaultCompany = defaultCompany,
+                        defaultCity = defaultCity
                     )
                 )
             }
@@ -114,6 +116,7 @@ class RemoteConfigFetcher(
                         id = id,
                         title = title,
                         company = company,
+                        city = obj.optString("city", "Bursa").trim().ifBlank { "Bursa" },
                         district = obj.optString("district", "Nilüfer").trim(),
                         osbZone = obj.optString("osbZone", "").trim().takeIf { it.isNotBlank() },
                         category = EemCategory.fromNameOrDefault(obj.optString("category")).name,
@@ -125,7 +128,7 @@ class RemoteConfigFetcher(
                         applyUrl = obj.optString("applyUrl", "").trim().takeIf { it.isNotBlank() },
                         contactInfo = obj.optString("contactInfo", "").trim().takeIf { it.isNotBlank() },
                         sourceType = JobSourceType.REMOTE_CURATED,
-                        sourceName = obj.optString("sourceName", "GitHub Bursa Kataloğu").trim(),
+                        sourceName = obj.optString("sourceName", "GitHub Bölge Kataloğu").trim(),
                         postedAt = obj.optLong("postedAt", now - i * 3_600_000L),
                         isBookmarked = false
                     )

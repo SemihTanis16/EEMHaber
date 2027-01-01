@@ -41,11 +41,19 @@ import com.eemhaber.app.data.model.SemiconductorCompanies
 @Composable
 fun NewsHeroCard(
     article: NewsArticle,
+    preferTurkish: Boolean = true,
     onClick: () -> Unit,
     onBookmarkToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val category = article.categoryEnum
+    val shownTitle = article.displayTitle(preferTurkish)
+    val shownSummary = article.displaySummary(preferTurkish)
+    val langBadge = when {
+        preferTurkish && article.hasTurkishTranslation -> "TR Çeviri"
+        else -> article.language
+    }
+
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -63,7 +71,7 @@ fun NewsHeroCard(
                 ArticleArtwork(
                     imageUrl = article.imageUrl,
                     category = category,
-                    contentDescription = article.title,
+                    contentDescription = shownTitle,
                     modifier = Modifier.fillMaxSize()
                 )
                 Box(
@@ -94,8 +102,12 @@ fun NewsHeroCard(
                         )
                     }
                     StatusPill(
-                        label = article.language,
-                        containerColor = Color.Black.copy(alpha = 0.58f),
+                        label = langBadge,
+                        containerColor = if (preferTurkish && article.hasTurkishTranslation) {
+                            Color(0xFF0D9488)
+                        } else {
+                            Color.Black.copy(alpha = 0.58f)
+                        },
                         contentColor = Color.White
                     )
                 }
@@ -128,7 +140,7 @@ fun NewsHeroCard(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = article.title,
+                        text = shownTitle,
                         style = MaterialTheme.typography.titleLarge,
                         color = Color.White,
                         maxLines = 2,
@@ -138,7 +150,7 @@ fun NewsHeroCard(
             }
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
-                    text = article.summary,
+                    text = shownSummary,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -169,11 +181,18 @@ fun NewsHeroCard(
 @Composable
 fun NewsCompactCard(
     article: NewsArticle,
+    preferTurkish: Boolean = true,
     onClick: () -> Unit,
     onBookmarkToggle: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val category = article.categoryEnum
+    val shownTitle = article.displayTitle(preferTurkish)
+    val langLabel = when {
+        preferTurkish && article.hasTurkishTranslation -> "TR Çeviri"
+        else -> article.language
+    }
+
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -191,7 +210,7 @@ fun NewsCompactCard(
             ArticleArtwork(
                 imageUrl = article.imageUrl,
                 category = category,
-                contentDescription = article.title,
+                contentDescription = shownTitle,
                 modifier = Modifier
                     .size(width = 96.dp, height = 96.dp)
                     .clip(RoundedCornerShape(10.dp))
@@ -238,7 +257,7 @@ fun NewsCompactCard(
                 }
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
-                    text = article.title,
+                    text = shownTitle,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
@@ -251,9 +270,13 @@ fun NewsCompactCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "${article.sourceName} · ${article.language}",
+                        text = "${article.sourceName} · $langLabel",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = if (preferTurkish && article.hasTurkishTranslation) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)

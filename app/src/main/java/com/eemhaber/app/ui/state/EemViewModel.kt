@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.eemhaber.app.BuildConfig
 import com.eemhaber.app.data.model.EemCategory
+import com.eemhaber.app.data.model.JobCities
 import com.eemhaber.app.data.model.JobListing
 import com.eemhaber.app.data.model.JobSourceType
 import com.eemhaber.app.data.model.NewsArticle
@@ -16,6 +17,7 @@ import com.eemhaber.app.data.model.ThemeMode
 import com.eemhaber.app.data.remote.AppUpdateChecker
 import com.eemhaber.app.data.remote.CategoryClassifier
 import com.eemhaber.app.data.remote.ReleaseInfo
+import com.eemhaber.app.data.remote.TranslationModelState
 import com.eemhaber.app.data.repository.EemRepository
 import com.eemhaber.app.worker.SyncScheduler
 import kotlinx.coroutines.flow.Flow
@@ -27,6 +29,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
@@ -48,6 +52,7 @@ data class NewsFilterState(
 
 data class JobsFilterState(
     val query: String = "",
+    val city: String = JobCities.ALL,
     val district: String = "Tümü",
     val experience: String = "Tümü",
     val workMode: String = "Tümü",
@@ -68,6 +73,12 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
     private val _isRefreshingJobs = MutableStateFlow(false)
     val isRefreshingJobs: StateFlow<Boolean> = _isRefreshingJobs.asStateFlow()
 
+    private val _isTranslatingNews = MutableStateFlow(false)
+    val isTranslatingNews: StateFlow<Boolean> = _isTranslatingNews.asStateFlow()
+
+    private val _translatingArticleId = MutableStateFlow<String?>(null)
+    val translatingArticleId: StateFlow<String?> = _translatingArticleId.asStateFlow()
+
     private val _isCheckingUpdate = MutableStateFlow(false)
     val isCheckingUpdate: StateFlow<Boolean> = _isCheckingUpdate.asStateFlow()
 
@@ -85,6 +96,14 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
 
     val themeMode: StateFlow<ThemeMode> = repository.themeMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
+
+    val autoTranslateEn: StateFlow<Boolean> = repository.autoTranslateEn
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    val translationModelState: StateFlow<TranslationModelState> = repository.translationModelState
+
+    val translatedEnglishCount: StateFlow<Int> = repository.observeTranslatedEnglishCount()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     val disabledSourceIds: StateFlow<Set<String>> = repository.disabledSourceIds
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
@@ -113,6 +132,10 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
     val allNews: StateFlow<List<NewsArticle>> = repository.observeNews()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    val totalEnglishCount: StateFlow<Int> = allNews
+        .map { list -> list.count { it.language == "EN" && !it.isSeed } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
     val allJobs: StateFlow<List<JobListing>> = repository.observeJobs()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -133,6 +156,8 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
             val matchQuery = queryLower.isBlank() ||
                 CategoryClassifier.toTrLower(article.title).contains(queryLower) ||
                 CategoryClassifier.toTrLower(article.summary).contains(queryLower) ||
+                CategoryClassifier.toTrLower(article.translatedTitle.orEmpty()).contains(queryLower) ||
+                CategoryClassifier.toTrLower(article.translatedSummary.orEmpty()).contains(queryLower) ||
                 CategoryClassifier.toTrLower(article.sourceName).contains(queryLower) ||
                 CategoryClassifier.toTrLower(article.companyTag.orEmpty()).contains(queryLower)
             matchCat && matchLang && matchCompany && matchQuery
@@ -142,6 +167,7 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
     val filteredJobs: StateFlow<List<JobListing>> = combine(allJobs, _jobsFilter) { items, filter ->
         val queryLower = CategoryClassifier.toTrLower(filter.query.trim())
         items.filter { job ->
+            val matchCity = filter.city == JobCities.ALL || job.city.equals(filter.city, ignoreCase = true)
             val matchDistrict = filter.district == "Tümü" ||
                 job.district.equals(filter.district, ignoreCase = true) ||
                 (job.osbZone?.equals(filter.district, ignoreCase = true) == true)
@@ -157,10 +183,11 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
             val matchQuery = queryLower.isBlank() ||
                 CategoryClassifier.toTrLower(job.title).contains(queryLower) ||
                 CategoryClassifier.toTrLower(job.company).contains(queryLower) ||
+                CategoryClassifier.toTrLower(job.city).contains(queryLower) ||
                 CategoryClassifier.toTrLower(job.locationLabel).contains(queryLower) ||
                 CategoryClassifier.toTrLower(job.requirements).contains(queryLower) ||
                 CategoryClassifier.toTrLower(job.description).contains(queryLower)
-            matchDistrict && matchExp && matchMode && matchSource && matchQuery
+            matchCity && matchDistrict && matchExp && matchMode && matchSource && matchQuery
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -205,6 +232,10 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
         _jobsFilter.value = _jobsFilter.value.copy(query = query)
     }
 
+    fun updateJobsCity(city: String) {
+        _jobsFilter.value = _jobsFilter.value.copy(city = city, district = "Tümü")
+    }
+
     fun updateJobsDistrict(district: String) {
         _jobsFilter.value = _jobsFilter.value.copy(district = district)
     }
@@ -225,11 +256,65 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
         _jobsFilter.value = JobsFilterState()
     }
 
+    fun toggleAutoTranslateEn() {
+        setAutoTranslateEn(!autoTranslateEn.value)
+    }
+
+    fun setAutoTranslateEn(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setAutoTranslateEn(enabled)
+            if (enabled) {
+                _snackbarEvents.tryEmit("Otomatik Türkçe çeviri açıldı.")
+                triggerPendingTranslation(showFeedback = false)
+            } else {
+                _snackbarEvents.tryEmit("Orijinal İngilizce görünüm seçildi.")
+            }
+        }
+    }
+
+    fun translateAllPendingNow() {
+        triggerPendingTranslation(showFeedback = true)
+    }
+
+    private fun triggerPendingTranslation(showFeedback: Boolean) {
+        if (_isTranslatingNews.value) return
+        viewModelScope.launch {
+            _isTranslatingNews.value = true
+            try {
+                repository.prepareTranslationModel()
+                val count = repository.translatePendingEnglishNews(limit = 40)
+                if (showFeedback) {
+                    _snackbarEvents.tryEmit(
+                        if (count > 0) "$count İngilizce haber Türkçeye çevrildi."
+                        else "Tüm güncel İngilizce haberler zaten çevrilmiş durumda."
+                    )
+                }
+            } finally {
+                _isTranslatingNews.value = false
+            }
+        }
+    }
+
+    fun ensureArticleTranslated(article: NewsArticle) {
+        if (article.language != "EN") return
+        if (_translatingArticleId.value == article.id) return
+        viewModelScope.launch {
+            _translatingArticleId.value = article.id
+            try {
+                repository.translateArticleContentIfNeeded(article)
+            } finally {
+                if (_translatingArticleId.value == article.id) {
+                    _translatingArticleId.value = null
+                }
+            }
+        }
+    }
+
     fun syncRemoteCatalogNow() {
         viewModelScope.launch {
             val updated = repository.syncRemoteConfig()
             _snackbarEvents.tryEmit(
-                if (updated) "GitHub OTA kaynak listesi ve Bursa kataloğu güncellendi."
+                if (updated) "GitHub OTA kaynak listesi ve bölge kataloğu güncellendi."
                 else "Uzak kaynak listesine şu an ulaşılamadı; yerel liste kullanılıyor."
             )
         }
@@ -248,6 +333,9 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
                         } else null
                         if (showFeedback) {
                             _snackbarEvents.tryEmit("${result.succeededSources} kaynaktan ${result.items.size} haber güncellendi.")
+                        }
+                        if (repository.autoTranslateEn.first()) {
+                            triggerPendingTranslation(showFeedback = false)
                         }
                     }
                     result.succeededSources == 0 && result.failedSources.isEmpty() -> {
@@ -276,12 +364,12 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
                 if (result.items.isNotEmpty()) {
                     _jobsBanner.value = null
                     if (showFeedback) {
-                        _snackbarEvents.tryEmit("Bursa canlı akışından ${result.items.size} duyuru güncellendi.")
+                        _snackbarEvents.tryEmit("Bursa & Balıkesir canlı akışından ${result.items.size} duyuru güncellendi.")
                     }
                 } else {
-                    _jobsBanner.value = "Canlı Bursa RSS akışı alınamadı; GitHub rehberi ve kayıtlı ilanlar gösteriliyor."
+                    _jobsBanner.value = "Canlı RSS akışı alınamadı; GitHub rehberi ve kayıtlı ilanlar gösteriliyor."
                     if (showFeedback) {
-                        _snackbarEvents.tryEmit("Canlı Bursa ilan akışına şu an ulaşılamıyor.")
+                        _snackbarEvents.tryEmit("Canlı ilan akışına şu an ulaşılamıyor.")
                     }
                 }
             } finally {
@@ -309,12 +397,15 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
             }
             val jobsResult = repository.refreshBursaJobs()
             _jobsBanner.value = if (jobsResult.items.isEmpty()) {
-                "Canlı Bursa akışına şu an ulaşılamıyor; GitHub kataloğu ve kayıtlı ilanlar gösteriliyor."
+                "Canlı ilan akışına şu an ulaşılamıyor; GitHub kataloğu ve kayıtlı ilanlar gösteriliyor."
             } else null
             if (showSuccessToast) {
                 _snackbarEvents.tryEmit(
-                    "Güncellendi: ${newsResult.items.size} haber, ${jobsResult.items.size} Bursa duyurusu"
+                    "Güncellendi: ${newsResult.items.size} haber, ${jobsResult.items.size} bölgesel duyuru"
                 )
+            }
+            if (repository.autoTranslateEn.first() && newsResult.items.isNotEmpty()) {
+                triggerPendingTranslation(showFeedback = false)
             }
         } finally {
             _isRefreshingNews.value = false
@@ -403,6 +494,7 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
         existingId: String?,
         title: String,
         company: String,
+        city: String,
         district: String,
         osbZone: String?,
         category: String,
@@ -420,6 +512,7 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
                 existingId = existingId,
                 title = title,
                 company = company,
+                city = city,
                 district = district,
                 osbZone = osbZone,
                 category = category,
@@ -431,7 +524,7 @@ class EemViewModel(private val repository: EemRepository) : ViewModel() {
                 applyUrl = applyUrl,
                 contactInfo = contactInfo
             )
-            _snackbarEvents.tryEmit(if (existingId == null) "Bursa iş ilanı eklendi" else "İlan güncellendi")
+            _snackbarEvents.tryEmit(if (existingId == null) "$city iş ilanı eklendi" else "İlan güncellendi")
             onSaved(savedId)
         }
     }

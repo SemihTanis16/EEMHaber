@@ -1,10 +1,11 @@
 {
-  "configVersion": 1,
-  "updatedAt": "2026-12-30",
-  "description": "Bursa EEM rehber ilan kataloğu. Bu JSON dosyası GitHub üzerinde güncellendiğinde uygulamalar APK yeniden yüklemeden güncel ilan rehberini otomatik çeker.",
+  "configVersion": 2,
+  "updatedAt": "2027-01-01",
+  "description": "Bursa ve Balıkesir EEM rehber ilan kataloğu. Bu JSON dosyası GitHub üzerinde güncellendiğinde uygulamalar APK yeniden yüklemeden güncel ilan rehberini otomatik çeker.",
   "jobs": [
     {
       "id": "remote_bursa_01",
+      "city": "Bursa",
       "title": "Otomotiv Elektroniği & AUTOSAR Mühendisi",
       "company": "Bursa Otomotiv Ar-Ge (Rehber)",
       "district": "Nilüfer",
@@ -17,10 +18,11 @@
       "requirements": "C, AUTOSAR, CAN Bus, ISO 26262, MATLAB/Simulink, Vector CANoe",
       "applyUrl": "https://www.kariyer.net/is-ilanlari/bursa+elektrik+elektronik+muhendisi",
       "contactInfo": "Güncel açık pozisyonlar için Kariyer.net Bursa EEM aramasına yönlendirir.",
-      "sourceName": "GitHub Bursa Kataloğu"
+      "sourceName": "GitHub Bölge Kataloğu"
     },
     {
       "id": "remote_bursa_02",
+      "city": "Bursa",
       "title": "Gömülü Sistemler & STM32 Yazılım Mühendisi",
       "company": "Ulutek Teknoloji Geliştirme (Rehber)",
       "district": "Nilüfer",
@@ -33,10 +35,11 @@
       "requirements": "C/C++, STM32, FreeRTOS, Modbus, Git, Osiloskop",
       "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=G%C3%B6m%C3%BCl%C3%BC%20Sistemler%20M%C3%BChendisi&location=Bursa%2C%20T%C3%BCrkiye",
       "contactInfo": "LinkedIn Bursa Gömülü Sistemler aramasına yönlendirir.",
-      "sourceName": "GitHub Bursa Kataloğu"
+      "sourceName": "GitHub Bölge Kataloğu"
     },
     {
       "id": "remote_bursa_03",
+      "city": "Bursa",
       "title": "Güç Yarı İletkenleri & EV İnvertör Tasarım Mühendisi",
       "company": "Bursa E-Mobilite Ar-Ge (Rehber)",
       "district": "Gemlik",
@@ -49,7 +52,58 @@
       "requirements": "SiC MOSFET, GaN, Güç Elektroniği, Altium Designer, LTspice, EMC",
       "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Power%20Electronics%20Engineer&location=Bursa%2C%20T%C3%BCrkiye",
       "contactInfo": "LinkedIn Bursa Güç Elektroniği aramasına yönlendirir.",
-      "sourceName": "GitHub Bursa Kataloğu"
+      "sourceName": "GitHub Bölge Kataloğu"
+    },
+    {
+      "id": "remote_balikesir_01",
+      "city": "Balıkesir",
+      "title": "Güç Trafosu Tasarım & Test Mühendisi",
+      "company": "Balıkesir OSB Enerji Sistemleri (Rehber)",
+      "district": "Altıeylül",
+      "osbZone": "Balıkesir OSB",
+      "category": "POWER_ENERGY",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "50.000 - 75.000 TL",
+      "description": "Balıkesir Organize Sanayi Bölgesi'ndeki yüksek ve orta gerilim ekipman üretim tesisinde güç/dağıtım trafolarının elektriksel tasarımı ve tip test süreçlerinde görev alınacaktır.\n\n• AG/OG/YG trafo sargı ve yalıtım hesapları\n• IEC 60076 rutin ve tip testlerinin yürütülmesi\n• Müşteri teknik şartname analizi ve devreye alma desteği",
+      "requirements": "Güç Trafosu, YG/OG, IEC 60076, AutoCAD Electrical, Test Laboratuvarı",
+      "applyUrl": "https://www.kariyer.net/is-ilanlari/balikesir+elektrik+elektronik+muhendisi",
+      "contactInfo": "Kariyer.net Balıkesir EEM aramasına yönlendirir.",
+      "sourceName": "GitHub Bölge Kataloğu"
+    },
+    {
+      "id": "remote_balikesir_02",
+      "city": "Balıkesir",
+      "title": "Rüzgar Enerjisi (RES) Saha & SCADA Mühendisi",
+      "company": "Bandırma Yenilenebilir Enerji (Rehber)",
+      "district": "Bandırma",
+      "osbZone": "Bandırma OSB",
+      "category": "POWER_ENERGY",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "52.000 - 78.000 TL",
+      "description": "Bandırma ve Marmara havzasındaki rüzgar enerji santrallerinde (RES) türbin elektrik sistemleri, şalt sahası ve SCADA izleme altyapısının işletme ve bakım sorumluluğu.\n\n• OG şalt, koruma röleleri ve trafo merkezi bakımı\n• SCADA / IEC 61850 veri toplama ve arıza analizi\n• EKAT/YG İşletme Sorumluluğu uyumlu saha koordinasyonu",
+      "requirements": "RES, SCADA, IEC 61850, Koruma Röleleri, YG/OG, EKAT",
+      "applyUrl": "https://www.linkedin.com/jobs/search/?keywords=Elektrik%20M%C3%BChendisi&location=Band%C4%B1rma%2C%20Bal%C4%B1kesir",
+      "contactInfo": "LinkedIn Bandırma elektrik mühendisi aramasına yönlendirir.",
+      "sourceName": "GitHub Bölge Kataloğu"
+    },
+    {
+      "id": "remote_balikesir_03",
+      "city": "Balıkesir",
+      "title": "Gömülü Sistemler & Endüstriyel IoT Mühendisi",
+      "company": "BAÜN Teknokent Ar-Ge (Rehber)",
+      "district": "Altıeylül",
+      "osbZone": "BAÜN Teknokent",
+      "category": "EMBEDDED_PCB",
+      "experienceLevel": "Yeni Mezun",
+      "workMode": "Hibrit",
+      "salaryRange": "36.000 - 50.000 TL",
+      "description": "Balıkesir Üniversitesi Çağış yerleşkesindeki BAÜN Teknokent'te akıllı tarım ve enerji izleme sensör düğümleri geliştiren ekipte görev alınacaktır.\n\n• STM32 / ESP32 gömülü C/C++ yazılım ve düşük güç optimizasyonu\n• LoRaWAN ve MQTT tabanlı veri iletim katmanı\n• Prototip PCB doğrulama ve saha kalibrasyonu",
+      "requirements": "C/C++, STM32, ESP32, LoRaWAN, MQTT, PCB Doğrulama",
+      "applyUrl": "https://tr.indeed.com/jobs?q=elektrik+elektronik+m%C3%BChendisi&l=Bal%C4%B1kesir",
+      "contactInfo": "Indeed Balıkesir EE aramasına yönlendirir.",
+      "sourceName": "GitHub Bölge Kataloğu"
     }
   ]
 }
