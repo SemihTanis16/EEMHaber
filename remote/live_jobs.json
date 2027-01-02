@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:30:51Z",
+  "updatedAt": "2027-01-02T04:00:03Z",
   "configVersion": 2,
   "activeJobSourcesCount": 4,
   "jobs": [
@@ -20,7 +20,7 @@
       "contactInfo": "Güncel açık pozisyonlar için Kariyer.net Bursa EEM aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798839051334
+      "postedAt": 1798862403118
     },
     {
       "id": "remote_bursa_02",
@@ -39,7 +39,7 @@
       "contactInfo": "LinkedIn Bursa Gömülü Sistemler aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798835451334
+      "postedAt": 1798858803118
     },
     {
       "id": "remote_bursa_03",
@@ -58,7 +58,7 @@
       "contactInfo": "LinkedIn Bursa Güç Elektroniği aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798831851334
+      "postedAt": 1798855203118
     },
     {
       "id": "remote_balikesir_01",
@@ -77,7 +77,7 @@
       "contactInfo": "Kariyer.net Balıkesir EEM aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798828251334
+      "postedAt": 1798851603118
     },
     {
       "id": "remote_balikesir_02",
@@ -96,7 +96,7 @@
       "contactInfo": "LinkedIn Bandırma elektrik mühendisi aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798824651334
+      "postedAt": 1798848003118
     },
     {
       "id": "remote_balikesir_03",
@@ -115,7 +115,7 @@
       "contactInfo": "Indeed Balıkesir EE aramasına yönlendirir.",
       "sourceType": "REMOTE_CURATED",
       "sourceName": "GitHub Bölge Kataloğu",
-      "postedAt": 1798821051334
+      "postedAt": 1798844403118
     },
     {
       "id": "jrss_d88e2c57ff5963",
@@ -593,31 +593,12 @@
       "postedAt": 1795680000000
     },
     {
-      "id": "jrss_70aebd3cf1f433",
-      "title": "Ekonomi Gazetesi 4 yaşında: Anadolu iş dünyasının sesi olmaya devam ediyor - Ekonomim",
-      "company": "Ekonomim",
-      "city": "Bursa",
-      "district": "Nilüfer",
-      "osbZone": "Bursa Merkez",
-      "category": "AUTOMATION_PLC",
-      "experienceLevel": "Deneyimli (2-5 Yıl)",
-      "workMode": "Tam Zamanlı",
-      "salaryRange": "",
-      "description": "Ekonomi Gazetesi 4 yaşında: Anadolu iş dünyasının sesi olmaya devam ediyor Ekonomim",
-      "requirements": "",
-      "applyUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONGN6TmUzeHVHQm9PaVlzakQ2b2QyNVlSdzJkTVE0ckQ2UGtNQVNqOFhNTlc1QTUtRDREanVSdWdRZ0N6MXVSUDZSRk1rYVVvT05MVVpNTDNGYklmSlhBbDYzNWc1a1FUY1lIWlQyV0tRcXN0RmluQkZENjZYV0d6eVl2MnNYWktFel9kWG0tVXNoQWlaUWpYZVVfTjRBaVQ3RzhEemU5bEJ6NzBJY2VBZVJ5RnRBc3ZqdEdzc3JB?oc=5",
-      "contactInfo": "Kaynak: Bursa OSB İstihdam — Başvuru ve detaylar için ilana gidin.",
-      "sourceType": "LIVE_RSS",
-      "sourceName": "Bursa OSB İstihdam",
-      "postedAt": 1795161600000
-    },
-    {
       "id": "jrss_1c9bf29109e523",
       "title": "İhale Dergisi | İhale Haberleri | İhale Sonuçları | İhale Bülteni - Yatırımlar Dergisi",
       "company": "Yatırımlar Dergisi",
-      "city": "Bursa",
-      "district": "Nilüfer",
-      "osbZone": "Bursa Merkez",
+      "city": "Balıkesir",
+      "district": "Altıeylül",
+      "osbZone": "Balıkesir Merkez",
       "category": "AI_ROBOTICS",
       "experienceLevel": "Deneyimli (2-5 Yıl)",
       "workMode": "Tam Zamanlı",
@@ -625,9 +606,9 @@
       "description": "İhale Dergisi | İhale Haberleri | İhale Sonuçları | İhale Bülteni Yatırımlar Dergisi",
       "requirements": "",
       "applyUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQN210VU5FVDBYbGFPNHd0YURBLVlGTXpHMEpyQ2w1RXljYVNRVFkycnF6Q3hwcU90bENtN0NQTjR1SnZGai1QUzlJbnFIRUlsanFkQTcwVDBpODJUTFpmSjlfeXFNZHV0YkRVQnNZZGl1SUJTRTRodF9QUlYwU3N1N3JMZjgza3NYZ0VQUzFKbnl2Vlc0WEE?oc=5",
-      "contactInfo": "Kaynak: Bursa OSB İstihdam — Başvuru ve detaylar için ilana gidin.",
+      "contactInfo": "Kaynak: Balıkesir OSB & Bandırma — Başvuru ve detaylar için ilana gidin.",
       "sourceType": "LIVE_RSS",
-      "sourceName": "Bursa OSB İstihdam",
+      "sourceName": "Balıkesir OSB & Bandırma",
       "postedAt": 1794988800000
     },
     {
@@ -705,6 +686,44 @@
       "sourceType": "LIVE_RSS",
       "sourceName": "Bursa OSB İstihdam",
       "postedAt": 1780297200000
+    },
+    {
+      "id": "jrss_7e3f34d01bce8f",
+      "title": "İMES OSB’de İstihdam Garantili Mühendis Geliştirme programı tamamlandı - Ekonomi Gazetesi",
+      "company": "Ekonomi Gazetesi",
+      "city": "Bursa",
+      "district": "Nilüfer",
+      "osbZone": "Bursa Merkez",
+      "category": "AUTOMATION_PLC",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "",
+      "description": "İMES OSB’de İstihdam Garantili Mühendis Geliştirme programı tamamlandı Ekonomi Gazetesi",
+      "requirements": "",
+      "applyUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNN0lKOHJxYjF2SktmTG5zcURnSnZ4TUJJOGtIUUxHZG1lTHotWjNucU13UE14bFlqdGw1WXdTNU9RWjhsR0x1cEphRDNUZ05FZzNjdDVjd2Y2eEh3UkhMM2JJbTVsN09fbUdzY2dBR3NlVGRTV3FwamUzZm1mY0gtWmp6aGNid3FSN3A1UEN3b21tT2lEcjN2b09iYmhjM1pKMDh2MjdOT2NpYzBvOEhHYjVVOXkxNUlWUTB5amVITThIdW15Q0RPQUNkLWVXeVhZY2hDbQ?oc=5",
+      "contactInfo": "Kaynak: Bursa OSB İstihdam — Başvuru ve detaylar için ilana gidin.",
+      "sourceType": "LIVE_RSS",
+      "sourceName": "Bursa OSB İstihdam",
+      "postedAt": 1779260400000
+    },
+    {
+      "id": "jrss_3531b8ec9d908c",
+      "title": "OSB'lerde satılık fabrika ilanları patladı - Haber Hürriyeti",
+      "company": "Haber Hürriyeti",
+      "city": "Bursa",
+      "district": "Nilüfer",
+      "osbZone": "Bursa Merkez",
+      "category": "AUTOMATION_PLC",
+      "experienceLevel": "Deneyimli (2-5 Yıl)",
+      "workMode": "Tam Zamanlı",
+      "salaryRange": "",
+      "description": "OSB'lerde satılık fabrika ilanları patladı Haber Hürriyeti",
+      "requirements": "",
+      "applyUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNYXdsX2xUYjVSMl9ZdlVubzVUTFM0dE05eUlyNEtta0NwdzZmcG96aWU5RWlTZWNqSFBwQWQ2Zm9SOGo5QV9taVB2OGpuU2dPZUFqWUhWSTFGei1YUlZvcHAzckQ4UGkxbEczSERMeHVCenhHN0M2UTJqaTFiSklidGVueVVwclVsVnZZQW9GUHjSAZYBQVVfeXFMTmVkcXBwRXdaTy1xazk3LW1BeUNfc3FUdmtWdTBTZ3NpQVhDTkhxRXpxaVR4WTVmVWNLNV9iay0xWUR0Mmg1OHJIWDVyTGNYQndST2RXR1EyNTNhSFdNMHVNMlUySUFfdlF0QWpuM2taT0piRXhBZjJSQWxVVGJsakVJNml3UDhsc1NfdC1PRy1ySGZ5RFRB?oc=5",
+      "contactInfo": "Kaynak: Bursa OSB İstihdam — Başvuru ve detaylar için ilana gidin.",
+      "sourceType": "LIVE_RSS",
+      "sourceName": "Bursa OSB İstihdam",
+      "postedAt": 1777014000000
     }
   ]
 }

@@ -1,9 +1,77 @@
 {
-  "updatedAt": "2027-01-01T21:30:51Z",
+  "updatedAt": "2027-01-02T04:00:03Z",
   "configVersion": 2,
   "sourcesCount": 19,
   "activeSourcesCount": 19,
   "articles": [
+    {
+      "id": "n_885ce793d9ccc1",
+      "title": "Passively Detecting Airplanes with Weather Radar",
+      "summary": "The great thing about passive radar is its versatility: it can use almost any radio signal, from television broadcasts to cell stations to GPS signals, even, as in [Alex Beal]’s …read more",
+      "content": "The great thing about passive radar is its versatility: it can use almost any radio signal, from television broadcasts to cell stations to GPS signals, even, as in [Alex Beal]’s case, an independent weather radar station’s transmitter. This particular radar station monitors weather around an airport, which means plenty of aircraft to detect, and operates at 5.6 GHz, inside the frequency range of the QuadRF SDR [Alex] used. [Alex] monitors the time at which a radar pulse was detected, then the time of an echo’s arrival. This gives the difference in path length, which allows him to calculate an ellipse of possible target positions. The intersection between this ellipse and the direction in which the radar was pointing gives the exact position. To form an accurate image, it’s important to know exactly when the pulses were emitted, which is difficult because the receiver can’t directly detect them when the radar is pointed away from it, and the pattern of transmitted pulses sometimes changes mid-sweep. Fortunately, some nearby mountains reflect the signal, and these echoes can help keep track of the pulse pattern. To keep track of moving objects, the receiver uses the echo’s Doppler frequency shift to calculate velocity. This is harder than it might seem: due to the short pulse length of about 1.1 µs, the Fourier uncertainty principle means that the echoes have a bandwidth of…",
+      "titleTr": "Hava Durumu Radarı ile Uçakları Pasif Olarak Tespit Etme",
+      "summaryTr": "Pasif radarın en güzel yanı çok yönlülüğüdür: Televizyon yayınlarından cep istasyonlarına, GPS sinyallerine kadar hemen hemen her radyo sinyalini kullanabilir, hatta [Alex Beal]'in ...devamını oku",
+      "url": "https://hackaday.com/2027/01/01/passively-detecting-airplanes-with-weather-radar/",
+      "imageUrl": "https://hackaday.com/wp-content/uploads/2027/01/passive_radar.png",
+      "sourceId": "hackaday",
+      "sourceName": "Hackaday",
+      "sourceGroup": "GLOBAL_EE",
+      "language": "EN",
+      "category": "TELECOM_RF",
+      "semiconductorCompany": null,
+      "publishedAt": 1798858856000,
+      "tags": [
+        "Radio Hacks",
+        "ads-b",
+        "aircraft detection",
+        "doppler radar",
+        "passive radar",
+        "radar"
+      ]
+    },
+    {
+      "id": "n_ace45460dd042d",
+      "title": "Old School No Code Animated LED Sign",
+      "summary": "Do you like soldering piles of through hole components? Do you scoff at using modern microcontrollers for every project? Do you like LEDs? If you answered yes to any of …read more",
+      "content": "Do you like soldering piles of through hole components? Do you scoff at using modern microcontrollers for every project? Do you like LEDs? If you answered yes to any of those questions then this project by [Sergio Ghirardelli] just might be for you. While most of us might be tempted to use an addressable RGB LED matrix and a ESP32, [Sergio Ghirardelli] opted for an old school approach using components that were available 50 years ago; and yes it even uses a 555! In the project tutorial the sign pays homage to [Sergio Ghirardelli]’s hometown and favorite soccer team. However, it has been designed as a customizable LED matrix board. You can spell out whatever you like in LEDs and then animate it if desired. Just be sure to get the polarity right on ALL the LEDs. There is a current regulation circuit for each matrix that allows for setting the LEDs intensity for each matrix evenly across the sign. A complete list of components including the Gerber files and a STL file for a 3D printed stand are listed on the Instructables project page . If that is too much soldering then maybe this LED sign is for you.",
+      "titleTr": "Eski Okul Kodsuz Animasyonlu LED Tabela",
+      "summaryTr": "Açık delikli bileşenlerin yığınlarını lehimlemeyi sever misiniz? Her proje için modern mikrodenetleyicileri kullanmakla alay mı ediyorsunuz? LED'leri sever misiniz? Bunlardan herhangi birine evet yanıtı verdiyseniz...devamını oku",
+      "url": "https://hackaday.com/2027/01/01/old-school-no-code-animated-led-sign/",
+      "imageUrl": "https://hackaday.com/wp-content/uploads/2026/12/NoCodeLEDSign-feature.png",
+      "sourceId": "hackaday",
+      "sourceName": "Hackaday",
+      "sourceGroup": "GLOBAL_EE",
+      "language": "EN",
+      "category": "EMBEDDED_PCB",
+      "semiconductorCompany": null,
+      "publishedAt": 1798848021000,
+      "tags": [
+        "LED Hacks",
+        "News",
+        "1970s design",
+        "555",
+        "led matrix display",
+        "NE555"
+      ]
+    },
+    {
+      "id": "n_3cd6ddf94311dc",
+      "title": "The Bet TSMC (TWSE:2330) Holders Made - Simply Wall St",
+      "summary": "The Bet TSMC (TWSE:2330) Holders Made Simply Wall St",
+      "content": "The Bet TSMC (TWSE:2330) Holders Made Simply Wall St",
+      "titleTr": "Bahis TSMC (TWSE:2330) Sahipleri Yapıldı - Simply Wall St",
+      "summaryTr": "Bet TSMC (TWSE:2330) Sahipleri Basitçe Yapıldı Wall St",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVHVMbVpPM1Vwak1zd0lwMUpDbkhTVmxLQ3p1NVdmbWVDTGo2ckkyRzJsZXI4WklsYXVEdXFqVDBpekRWeEdLbkVVQk1EN3BSVGJKTDJzb0FxV0J5Vk96MjY5SG9WUzFTS1N2V29KRlpIOE5FTTl6NGtMeXV5QXhkYUVIYnRmck9XMmRYQml6N2tDSVd2VUZuMzAtdFB2UXZheS1GZzFJdVFiOWg4eXJmekRwVkc2SDNzUFpFQkJuVnRKaS15bktDRjJZVG52d2lTTG1BbdIB2gFBVV95cUxOZ2RMVzRrLXhZT0x2OW5VUzI4blRfYlVXRS1naWNfQ3ZpWDZXcDdDOUtCVzAtWjlaUl9yY05wWGRxTjUzM2JkVnN6azdnWkh2VFNpUUtJQVJoU1BDc09DcWw0QmxYNUtCSXhUSXZZNUdqME5FS0JVT0p5WDJFTmFUcE5MNkhudHZ4UTJGcTV4U3lMcDVoX2oxZlQ2YzBZZi1MT25yUG9ielAwLXZQNV9wckpmdDI2Yy1Ldk9zQV9iTm1JdVhabFBtOUR1LVlqVEFLMDV6RHhvY21nZw?oc=5",
+      "imageUrl": "",
+      "sourceId": "gnews_semi_giants",
+      "sourceName": "TSMC · ASML · Infineon · ST · TI",
+      "sourceGroup": "SEMICONDUCTOR",
+      "language": "EN",
+      "category": "SEMICONDUCTOR",
+      "semiconductorCompany": "TSMC",
+      "publishedAt": 1798845152000,
+      "tags": []
+    },
     {
       "id": "n_f723aa762d3de8",
       "title": "HENON – A CubeSat In Harm’s Way",
@@ -63,6 +131,24 @@
       "category": "POWER_ENERGY",
       "semiconductorCompany": null,
       "publishedAt": 1798837140000,
+      "tags": []
+    },
+    {
+      "id": "n_d749ea263ed4a6",
+      "title": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix - AZ Big Media",
+      "summary": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix AZ Big Media",
+      "content": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix AZ Big Media",
+      "titleTr": "TSMC, beşinci fabrikasının temelini atarak Phoenix'teki Güney Kampüsü'nün açılışını yaparak 265 milyar dolarlık tarihi yatırımına devam ediyor - AZ Big Media",
+      "summaryTr": "TSMC, beşinci fabrikasının temelini atarak Phoenix AZ Big Media'daki Güney Kampüsü'nün açılışını yaparak 265 milyar dolarlık tarihi yatırımına devam ediyor",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOS3lCNW43RnZJRGlab1d1RGlHMTNjbmd5c1MxeW5hcW9VWWxnQUZrQkdzaUo3MXRHV3lrdm5lOXhoSGZaZ0FwZWlwdVRYYmRvUTI2emJNTVVfbTNXbXY5WE9YdzktVHpndWxleHFkWnJSQTBNbktpNW82dzNBcUZLSUI0NEVrWk5zVDA1NS1DamJHSW1jbmNmbFljeDlGM1Q4bGcyVUNSS3RzWTlZVkI2dU9qNXJZSG12Y1FaLUNxQ0VHQnRHZjNhRWN2MElWXzlFbWFkQmJKTzBkT1dvZ2pkM1lVb1Q?oc=5",
+      "imageUrl": "",
+      "sourceId": "gnews_semi_giants",
+      "sourceName": "TSMC · ASML · Infineon · ST · TI",
+      "sourceGroup": "SEMICONDUCTOR",
+      "language": "EN",
+      "category": "SEMICONDUCTOR",
+      "semiconductorCompany": "TSMC",
+      "publishedAt": 1798836821000,
       "tags": []
     },
     {
@@ -368,24 +454,6 @@
       "tags": []
     },
     {
-      "id": "n_d749ea263ed4a6",
-      "title": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix - AZ Big Media",
-      "summary": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix AZ Big Media",
-      "content": "TSMC continues its historic $265 billion investment, breaking ground on its fifth fab, unveiling South Campus in Phoenix AZ Big Media",
-      "titleTr": "TSMC, beşinci fabrikasının temelini atarak Phoenix'teki Güney Kampüsü'nün açılışını yaparak 265 milyar dolarlık tarihi yatırımına devam ediyor - AZ Big Media",
-      "summaryTr": "TSMC, beşinci fabrikasının temelini atarak Phoenix AZ Big Media'daki Güney Kampüsü'nün açılışını yaparak 265 milyar dolarlık tarihi yatırımına devam ediyor",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOS3lCNW43RnZJRGlab1d1RGlHMTNjbmd5c1MxeW5hcW9VWWxnQUZrQkdzaUo3MXRHV3lrdm5lOXhoSGZaZ0FwZWlwdVRYYmRvUTI2emJNTVVfbTNXbXY5WE9YdzktVHpndWxleHFkWnJSQTBNbktpNW82dzNBcUZLSUI0NEVrWk5zVDA1NS1DamJHSW1jbmNmbFljeDlGM1Q4bGcyVUNSS3RzWTlZVkI2dU9qNXJZSG12Y1FaLUNxQ0VHQnRHZjNhRWN2MElWXzlFbWFkQmJKTzBkT1dvZ2pkM1lVb1Q?oc=5",
-      "imageUrl": "",
-      "sourceId": "gnews_semi_giants",
-      "sourceName": "TSMC · ASML · Infineon · ST · TI",
-      "sourceGroup": "SEMICONDUCTOR",
-      "language": "EN",
-      "category": "SEMICONDUCTOR",
-      "semiconductorCompany": "TSMC",
-      "publishedAt": 1798812190000,
-      "tags": []
-    },
-    {
       "id": "n_b07427365b56a2",
       "title": "Beyond Moore’s Law: Mapping the Next Five Years of Chips and TSMC’s Strategic Dominance",
       "summary": "The semiconductor industry is undergoing a fundamental architectural transition as conventional transistor scaling encounters increasingly complex physical and economic constraints. Rather than signaling the end of semiconductor innovation, the slowdown of traditional Moore’s Law is accelerating investment in heterogeneous… Read More The post Beyond Moore’s Law: Mapping the Next Five Years of Chips and TSMC’s Strategic Dominance…",
@@ -408,6 +476,30 @@
         "CoWoS platform",
         "current density",
         "gaa"
+      ]
+    },
+    {
+      "id": "n_2c030d42b5d937",
+      "title": "The Trillion-Dollar Dead Heat in R&D Spending",
+      "summary": "The two largest economies in the world are those of the United States and China, whose economy overtook Japan’s around 2010. Not surprisingly, the U.S. and China are the two largest spenders on research and development. In fact, the two spent almost the exact same amount on R&D in 2024, if you correct for purchasing power parity (PPP). China spent US $859 billion while the U.S. anted up $848 billion, according to a multiyear analysis…",
+      "content": "The two largest economies in the world are those of the United States and China, whose economy overtook Japan’s around 2010. Not surprisingly, the U.S. and China are the two largest spenders on research and development. In fact, the two spent almost the exact same amount on R&D in 2024, if you correct for purchasing power parity (PPP). China spent US $859 billion while the U.S. anted up $848 billion, according to a multiyear analysis that normalized all figures to 2020 U.S. dollars. In actual 2024 dollars, both countries broke the $1 trillion mark that year: China spent $1.03 trillion and the U.S., $1.01 trillion. R&D expenditures matter because they strongly affect a country’s economy , especially its productivity and gross domestic product (GDP). The relationship is complicated, though, and dependent on many variables. They include the nature of the R&D: Is it basic research, applied research, or development? Also, impacts of R&D on an economy don’t follow a set schedule. Benefits of the work can occur years or even decades after it was completed. Or not at all. Because of its importance, R&D spending by governments is routinely tracked by the Paris-based Organisation for Economic Co-operation and Development (OECD), whose data underpins these charts. The organization tracks this data for its 38 member countries and some other nations, including China. As a percentage of…",
+      "titleTr": "Ar-Ge Harcamalarında Trilyon Dolarlık Ölü Isı",
+      "summaryTr": "Dünyanın en büyük iki ekonomisi, ekonomileri 2010 yılında Japonya'yı geride bırakan ABD ve Çin'dir. ABD ve Çin'in araştırma ve geliştirmeye en fazla harcama yapan iki ülke olması şaşırtıcı değildir. Aslında, satın alma gücü paritesini (SAGP) düzeltirseniz, ikisi 2024'te Ar-Ge'ye neredeyse aynı miktarda harcadı. Çok yıllı bir analize göre Çin 859 milyar dolar harcarken ABD 848 milyar dolar harcadı…",
+      "url": "https://spectrum.ieee.org/rd-spending",
+      "imageUrl": "https://spectrum.ieee.org/media-library/colorful-upward-arrows-behind-bold-r-d-letters-on-a-black-chart-background.png?id=68976372&width=980",
+      "sourceId": "ieee_spectrum",
+      "sourceName": "IEEE Spectrum",
+      "sourceGroup": "GLOBAL_EE",
+      "language": "EN",
+      "category": "POWER_ENERGY",
+      "semiconductorCompany": null,
+      "publishedAt": 1798812002000,
+      "tags": [
+        "Research-spending",
+        "Government-spending",
+        "Economic-impact",
+        "Basic-research",
+        "Innovation-policy"
       ]
     },
     {
@@ -576,24 +668,6 @@
       "tags": []
     },
     {
-      "id": "n_980913e3782dcd",
-      "title": "SK Hynix Orders €6.5 Billion in ASML Machines as AI Memory Demand Surges - Coinpaper",
-      "summary": "SK Hynix Orders €6.5 Billion in ASML Machines as AI Memory Demand Surges Coinpaper",
-      "content": "SK Hynix Orders €6.5 Billion in ASML Machines as AI Memory Demand Surges Coinpaper",
-      "titleTr": "SK Hynix, Yapay Zeka Bellek Talebinin Artması Nedeniyle ASML Makinelerinde 6,5 Milyar Euro Sipariş Verdi - Coinpaper",
-      "summaryTr": "SK Hynix, Yapay Zeka Bellek Talebinin Artması Nedeniyle ASML Makinelerinde 6,5 Milyar Euro Sipariş Verdi Coinpaper",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeFRFbTFhZDBEVnBWQzd6anVRRjY4VlNoNkIydUcxNFBjb0ZtZm5ZSmFxOEdpLWRia2loSGQ4VmZKUmJSclBVWmRBdFVPNUt5TExiM2h2UXdPRG5Tb1lxbk1XRTQ4aERwejB0bURwTHB6Rm9yMllIcVo1NzZ0bGRXcDdpZUpCMHgtVnI5SFRXeFBsOGVud3Z0S1R6ekxwcXJF?oc=5",
-      "imageUrl": "",
-      "sourceId": "gnews_semi_giants",
-      "sourceName": "TSMC · ASML · Infineon · ST · TI",
-      "sourceGroup": "SEMICONDUCTOR",
-      "language": "EN",
-      "category": "SEMICONDUCTOR",
-      "semiconductorCompany": "ASML",
-      "publishedAt": 1798806148000,
-      "tags": []
-    },
-    {
       "id": "n_23a64bedbdb744",
       "title": "Nanopositioner Precisely Slides to the Right, Slides to the Left",
       "summary": "[Edwin En-Te Hwu] and collaborators noticed the growing applications that require devices with nanoscale resolution and long working distances, so they made a 3D printable, open source XYZ nanopositioner. Measuring …read more",
@@ -697,52 +771,6 @@
       "tags": [
         "Business",
         "News"
-      ]
-    },
-    {
-      "id": "n_2d71731e7b79a0",
-      "title": "DIY E-Paper Clamshell Typer",
-      "summary": "What has a 4.26 inch e-paper display, ESP32-S3 brain, 40 key mechanical keyboard and a 3D printed clamshell design? This Tiny E-Ink Typer that [HVT Lab] designed and built. What …read more",
-      "content": "What has a 4.26 inch e-paper display, ESP32-S3 brain, 40 key mechanical keyboard and a 3D printed clamshell design? This Tiny E-Ink Typer that [HVT Lab] designed and built. What is equally impressive with this minimalist design is the feature packed custom software that runs on it. It not only can be your distraction free portable writing deck but can also be a Bluetooth keyboard for other devices. The e-paper display supports partial refreshing for what looks like a responsive experience. The device autosaves to an SD card so there is low risk of losing your work. There is a WiFi mode that allows you to manage the content on the device from other computing systems. The e-paper does not have backlighting so [HVT Lab] had the bright idea to implement a rigid LED filament strip with adjustable brightness that adds a nice glow. The modular approach of using off the shelf hardware (including a keyboard kit) combined with full documentation means you can more easily go build this yourself! Note: The links to parts are affiliate links that benefit the creator. Much like cyberdecks, these writingdecks have unlimited potential for diverse aesthetics like this typewriter styled version .",
-      "titleTr": "DIY E-Kağıt Kapaklı Typer",
-      "summaryTr": "4,26 inç e-kağıt ekranı, ESP32-S3 beyni, 40 tuşlu mekanik klavyesi ve 3D baskılı kapaklı tasarımı nedir? Bu Minik E-Mürekkep Yazıcısı, [HVT Lab] tarafından tasarlandı ve üretildi. Ne...devamını oku",
-      "url": "https://hackaday.com/2026/12/31/diy-e-paper-clamshell-typer/",
-      "imageUrl": "https://hackaday.com/wp-content/uploads/2026/12/e-inktyper-feature_fe7566.png",
-      "sourceId": "hackaday",
-      "sourceName": "Hackaday",
-      "sourceGroup": "GLOBAL_EE",
-      "language": "EN",
-      "category": "EMBEDDED_PCB",
-      "semiconductorCompany": null,
-      "publishedAt": 1798783244000,
-      "tags": [
-        "Cyberdecks",
-        "cyberdeck",
-        "e-ink typewriter"
-      ]
-    },
-    {
-      "id": "n_bc4621760e10e8",
-      "title": "Nanobots On The Brain",
-      "summary": "Normally our brains do not want bits of the outside world wandering into them. For this reason brains are wrapped in a sturdy shell of bone, thickness dependent on the …read more",
-      "content": "Normally our brains do not want bits of the outside world wandering into them. For this reason brains are wrapped in a sturdy shell of bone, thickness dependent on the individual. Inside is the blood-brain barrier (BBB) which keeps the smaller stuff out. Any medication for the brain needs to pass this barrier, and that limits the types of life-saving drugs that can be used – unless you strap them to a nanoscale rocket and fire them through [via CalTech]. Injected BrainBots seek their target. Hang on, shouldn’t that be a mouse? A powerful propellant is contra-indicated, and the back end of the 250 nanometre BrainBot projectile (which we think looks disturbingly like an airgun pellet ) is instead packed with ammonium bicarbonate. A seal of waxy lauric acid keeps body fluids out, forming a very cunning aiming mechanism. A near infrared beam shines through the skull, directed at the tumor or other target. Lauric acid melts at 43 °C , and a bit of indocyanine green in it absorbs the infrared. The waxy cap melts, the heated ammonium bicarbonate decomposes in body fluids, and BrainBot does a tiny but more controlled impression of a vinegar and soda rocket. It flies away from the beam, and hits the BBB. The payload end is coated with DNA molecules called aptamers which selectively bind to the BBB, and help the BrainBot through where it releases the drug payload. Eventually the…",
-      "titleTr": "Beyindeki Nanobotlar",
-      "summaryTr": "Normalde beynimiz dış dünyanın parçalarının içlerine girmesini istemez. Bu nedenle beyinler sağlam bir kemik kabuğuna sarılmıştır ve kalınlığı ...devamını oku",
-      "url": "https://hackaday.com/2026/12/31/nanobots-on-the-brain/",
-      "imageUrl": "https://hackaday.com/wp-content/uploads/2026/12/Gao_Wei-SEM-of-BrainBots-WEB.88ed8b8f.width-450.jpg",
-      "sourceId": "hackaday",
-      "sourceName": "Hackaday",
-      "sourceGroup": "GLOBAL_EE",
-      "language": "EN",
-      "category": "EMBEDDED_PCB",
-      "semiconductorCompany": null,
-      "publishedAt": 1798772427000,
-      "tags": [
-        "Medical Hacks",
-        "Science",
-        "blood brain barrier",
-        "medicine",
-        "nanotechnology"
       ]
     },
     {
@@ -1009,24 +1037,6 @@
         "Amkor",
         "ASML"
       ]
-    },
-    {
-      "id": "n_8df21ad4849e71",
-      "title": "Interlight İstanbul 2008 - Arkitera",
-      "summary": "Interlight İstanbul 2008 Arkitera",
-      "content": "Interlight İstanbul 2008 Arkitera",
-      "titleTr": "Interlight İstanbul 2008 - Arkitera",
-      "summaryTr": "Interlight İstanbul 2008 Arkitera",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZOGhHTEdEZEtPZnRtMExlTHJxRDAyS3dsRUxMemQxVldueHdTSG1zeVNPQV92bWl2V2ZuNXVOVkxCc0ppZFBTNGVSaXk3WjQyRm9wMzBueGFOX3d6RFl6emx0SkJRazA?oc=5",
-      "imageUrl": "",
-      "sourceId": "gnews_eem_tr",
-      "sourceName": "Google Haberler · EEM",
-      "sourceGroup": "TR_EE",
-      "language": "TR",
-      "category": "EMBEDDED_PCB",
-      "semiconductorCompany": null,
-      "publishedAt": 1798701790000,
-      "tags": []
     },
     {
       "id": "n_96554f2edf9ec9",
@@ -1845,29 +1855,6 @@
       ]
     },
     {
-      "id": "n_e4f45ab82befa3",
-      "title": "Brain-Like Computing Is Coming to Consumers in 2027",
-      "summary": "Neuromorphic computers —which draw inspiration from the brain’s wiring and its knack for doing a lot with just a little energy—have so far remained largely in the domain of research and niche applications. But the coming year could mark a shift, in which neuromorphic chips reach consumers in a new market. The most promising early applications are small, always-on devices that process data and run AI locally rather than in the cloud…",
-      "content": "Neuromorphic computers —which draw inspiration from the brain’s wiring and its knack for doing a lot with just a little energy—have so far remained largely in the domain of research and niche applications. But the coming year could mark a shift, in which neuromorphic chips reach consumers in a new market. The most promising early applications are small, always-on devices that process data and run AI locally rather than in the cloud, says Dylan Muir , former vice president of global research operations at neuromorphic-computing startup SynSense and founder of LexChip . “At the moment, there is not a neuromorphic chip that can compete at data-center scale with GPU efficiency.” Joya Design, a company in Xiamen, China, primarily designs and builds products for other brands. It will be releasing its own smart baby monitor, BabyCry, in 2027. The company says the device will identify in real time the cause of a baby’s cries, such as hunger, tiredness, or discomfort. To run the on-device AI, Joya has partnered with the Rijswijk, Netherlands–based neuromorphic chip startup Innatera . Innatera’s Pulsar microcontroller computes with short spikes that travel between the chip’s synapses. Each synapse has an internal weight, and incoming spikes alter that weight until a threshold is reached, causing the synapse to fire spikes of its own. Joya integrated this microcontroller with an…",
-      "titleTr": "Beyin Benzeri Bilgi İşlem 2027'de Tüketicilere Geliyor",
-      "summaryTr": "Beynin bağlantılarından ve az enerjiyle çok şey yapma becerisinden ilham alan nöromorfik bilgisayarlar şimdiye kadar büyük ölçüde araştırma ve niş uygulamalar alanında kaldı. Ancak önümüzdeki yıl, nöromorfik çiplerin yeni bir pazardaki tüketicilere ulaşması yönünde bir değişime işaret edebilir. En umut verici ilk uygulamalar, verileri işleyen ve yapay zekayı bulut yerine yerel olarak çalıştıran küçük, her zaman açık cihazlardır…",
-      "url": "https://spectrum.ieee.org/neuromorphic-gadgets",
-      "imageUrl": "https://spectrum.ieee.org/media-library/stylized-pink-microchip-with-organic-neuron-like-pattern-on-dark-blue-background.png?id=68941512&width=980",
-      "sourceId": "ieee_spectrum",
-      "sourceName": "IEEE Spectrum",
-      "sourceGroup": "GLOBAL_EE",
-      "language": "EN",
-      "category": "POWER_ENERGY",
-      "semiconductorCompany": null,
-      "publishedAt": 1798470003000,
-      "tags": [
-        "Neuromorphic-chips",
-        "Sensors",
-        "Low-power",
-        "Spiking-neural-networks"
-      ]
-    },
-    {
       "id": "n_09a226208338c1",
       "title": "Optimizing Power Density and Robustness in a Flying Capacitor Multi-level Converter",
       "summary": "Flying capacitor multilevel converters gain power density through low-voltage GaN switches, active balancing, and sandwich layouts. The post Optimizing Power Density and Robustness in a Flying Capacitor Multi-level Converter appeared first on Power Electronics News .",
@@ -2043,6 +2030,24 @@
       "category": "SEMICONDUCTOR",
       "semiconductorCompany": "Arm",
       "publishedAt": 1797523200000,
+      "tags": []
+    },
+    {
+      "id": "n_b25e9ae5d653dd",
+      "title": "'Mühendislik altyapısını uluslararası projelerde değerlendirmek istiyoruz' - Ekonomi Gazetesi",
+      "summary": "'Mühendislik altyapısını uluslararası projelerde değerlendirmek istiyoruz' Ekonomi Gazetesi",
+      "content": "'Mühendislik altyapısını uluslararası projelerde değerlendirmek istiyoruz' Ekonomi Gazetesi",
+      "titleTr": "'Mühendislik altyapısını uluslararası projelerde değerlendirmek istiyoruz' - Ekonomi Gazetesi",
+      "summaryTr": "'Mühendislik altyapısını uluslararası projelerde değerlendirmek istiyoruz' Ekonomi Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSVVvNnBSWW96cUVxZzBzbWxNckloNVJNMkk2N3BIYWlSSFp3TmltSTNWSFlGVU1BNmVQai1UcnhBRXBSOGVsZ2ppNVd3bXhzbFBHOGhfZ0FCdExaT3puX0VDNXgzWTdYcEFPaS11aHItVF83X2wxcVlPb3VYUjVrNm1ZWUxkMVk5ZFN1OWJTbjIxaHN2YU1fSmd3?oc=5",
+      "imageUrl": "",
+      "sourceId": "gnews_gomulu_plc",
+      "sourceName": "Google Haberler · Gömülü & PLC",
+      "sourceGroup": "TR_EE",
+      "language": "TR",
+      "category": "AUTOMATION_PLC",
+      "semiconductorCompany": null,
+      "publishedAt": 1797494400000,
       "tags": []
     },
     {
@@ -2226,6 +2231,24 @@
       "tags": []
     },
     {
+      "id": "n_e607fb2e03b146",
+      "title": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı - Kayseri Haber",
+      "summary": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
+      "content": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
+      "titleTr": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı - Kayseri Haber",
+      "summaryTr": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFJJX2l1endLaHpjSzAtcTk4d1d1bVlLcVZ4bDRFLVBpSmVOY3ZvT0tIUER0c19JcWk3cXJaQXZ2TGljcmZvWkZodkVjSFNiQ1R4RG5xVFFpNFRGZWZVNWNSY1NqcmpodGhjV2hZZmpaSXJKZE5DaW9OcmxQWFJSbENMeC1oWnlKcXh1MkJDSHlQYmZxOVZ3XzZnMzVYZ1U?oc=5",
+      "imageUrl": "",
+      "sourceId": "gnews_gomulu_plc",
+      "sourceName": "Google Haberler · Gömülü & PLC",
+      "sourceGroup": "TR_EE",
+      "language": "TR",
+      "category": "AUTOMATION_PLC",
+      "semiconductorCompany": null,
+      "publishedAt": 1796630400000,
+      "tags": []
+    },
+    {
       "id": "n_fd6c8827e3e21c",
       "title": "Kayseri TEKMER Yenilikçi Projeleri Bekliyor - KAYSERİ YEREL HABER",
       "summary": "Kayseri TEKMER Yenilikçi Projeleri Bekliyor KAYSERİ YEREL HABER",
@@ -2259,24 +2282,6 @@
       "category": "AUTOMATION_PLC",
       "semiconductorCompany": null,
       "publishedAt": 1796630400000,
-      "tags": []
-    },
-    {
-      "id": "n_e607fb2e03b146",
-      "title": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı - Kayseri Haber",
-      "summary": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
-      "content": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
-      "titleTr": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı - Kayseri Haber",
-      "summaryTr": "Kayseri TEKMER girişimcileri bekliyor! Son başvuru tarihi açıklandı Kayseri Haber",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMFJJX2l1endLaHpjSzAtcTk4d1d1bVlLcVZ4bDRFLVBpSmVOY3ZvT0tIUER0c19JcWk3cXJaQXZ2TGljcmZvWkZodkVjSFNiQ1R4RG5xVFFpNFRGZWZVNWNSY1NqcmpodGhjV2hZZmpaSXJKZE5DaW9OcmxQWFJSbENMeC1oWnlKcXh1MkJDSHlQYmZxOVZ3XzZnMzVYZ1U?oc=5",
-      "imageUrl": "",
-      "sourceId": "gnews_gomulu_plc",
-      "sourceName": "Google Haberler · Gömülü & PLC",
-      "sourceGroup": "TR_EE",
-      "language": "TR",
-      "category": "AUTOMATION_PLC",
-      "semiconductorCompany": null,
-      "publishedAt": 1796626920000,
       "tags": []
     },
     {
